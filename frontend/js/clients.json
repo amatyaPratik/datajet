@@ -1,0 +1,18 @@
+[
+    {"clientName": "RheinbergAutohaus", "clientId": 1012},
+    {"clientName": "NordsternMotors", "clientId": 1018},
+    {"clientName": "AlpineFleetLeasing", "clientId": 1023},
+    {"clientName": "KesslerMobility", "clientId": 1031},
+    {"clientName": "QA-Sandbox", "clientId": 1037},
+    {"clientName": "IsarwerkMotors", "clientId": 1044},
+    {"clientName": "HaldenDealerNetwork", "clientId": 1052},
+    {"clientName": "MeridianFleetServices", "clientId": 1059},
+    {"clientName": "ElbtalAutohaus", "clientId": 1063},
+    {"clientName": "VantaraRentals", "clientId": 1070},
+    {"clientName": "LocalDev", "clientId": 1076},
+    {"clientName": "SmokeTest", "clientId": 1081},
+    {"clientName": "AllTest", "clientId": 1089},
+    {"clientName": "SterlingCoachworks", "clientId": 1094},
+    {"clientName": "TauberComponents", "clientId": 1102},
+    {"clientName": "LindqvistAutoGroup", "clientId": 1110}
+]
