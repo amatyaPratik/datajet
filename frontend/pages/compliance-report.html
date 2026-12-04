@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process | Compliance Report</title>
+    	<!-- Bootstrap -->
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+	<!-- Custom styling -->
+	<link rel="stylesheet" type="text/css" href="../css/style.css">
+    <link rel="icon" type="image/png" href="../images/datajet-logo.png">
+</head>
+<body style="overflow-y: scroll;">
+    <div class="container pb-5" style="max-width: 900px;">
+        <h1 class="text-center mt-3">Compliance Report <span class="text-muted"> | <span id="report-pipeline-name"></span></span></h1>
+        <br>
+        <div id="report-content">
+            <p class="text-center text-muted">Loading…</p>
+        </div>
+    </div>
+
+    <script src="../js/approval-panel.js"></script>
+    <script>
+        const reportPipelineId = new URLSearchParams(window.location.search).get('pipelineId') || '5'
+
+        function decisionHTML(approval, decision){
+            if(!decision)
+                return `<div class="alert alert-secondary">No decision yet. Run the pipeline and approve or reject the work to complete this report.</div>`
+
+            const decidedAt = new Date(decision.decidedAt)
+            const approved = decision.decision === 'approved'
+            return `
+                <div class="alert ${approved ? 'alert-success' : 'alert-danger'}">
+                    <h4 class="alert-heading mb-1">${approved ? '✓' : '↩'} ${decisionLabel(decision)}</h4>
+                    <div>Decided by Project Manager on ${formatDate(decidedAt)}, ${decidedAt.toTimeString().slice(0,5)}. Posted to Jira ${escapeHtml(approval.ticket)}.</div>
+                    ${decision.feedback ? `<div class="mt-2"><b>Feedback sent:</b> “${escapeHtml(decision.feedback)}”</div>` : ''}
+                </div>`
+        }
+
+        getApproval(reportPipelineId).then(approval => {
+            const content = document.getElementById('report-content')
+            if(!approval){
+                content.innerHTML = '<p class="text-center text-muted">No compliance data for this pipeline.</p>'
+                return
+            }
+            document.getElementById('report-pipeline-name').textContent = approval.pipelineName
+
+            content.innerHTML = `
+                <h3 class="text-center mb-3">Final decision</h3>
+                ${decisionHTML(approval, readApprovalDecision(reportPipelineId))}
+                <hr>
+                <h5 class="mt-4">${escapeHtml(approval.title)}</h5>
+                ${updateHTML(approval)}
+                ${verdictHTML(approval)}
+                ${approvalTablesHTML(approval)}
+                <p class="approval-summary">${approvalSummaryText(approval)}</p>
+                <p class="small text-muted">${escapeHtml(approval.note)}</p>`
+        })
+    </script>
+</body>
+</html>

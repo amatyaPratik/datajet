@@ -32,8 +32,8 @@ function isCurrentOrderAlreadyInPipeline(currentOrder){
     return yes
 }
 
-function queueProcess(pName, pOrder, parallels = 0){
-    addNode(pName, pOrder, parallels)
+function queueProcess(pName, pOrder, parallels = 0, code){
+    addNode(pName, pOrder, parallels, code)
 } 
 
 function multiProcessesSelectCheck(){
@@ -147,13 +147,14 @@ function drawLineFromPreviousProcesses(pOrder){
 }
 
 
-function addNode(pName, pOrder, parallels, xx=20, yy=(HEIGHT/2-rh/2)){  
+function addNode(pName, pOrder, parallels, code, yy=(HEIGHT/2-rh/2)){
     if(parallels===0){
        // Create a group (g) element to make both the rectangle and text clickable
       let group = svg.append("g")
       .attr('id',(pName.replace(' ','-').toLowerCase()+'-'+pOrder))
       .attr('class','process-node')
-      .attr('process-order',pOrder) 
+      .attr('process-order',pOrder)
+      .attr('process-code',code || (getProcessInfoFromProcessName(pName) || {}).code)
       .attr("transform", "translate(" + (x(pOrder))+ "," + yy + ")") 
       .style("cursor", "pointer") 
 
@@ -176,7 +177,10 @@ function addNode(pName, pOrder, parallels, xx=20, yy=(HEIGHT/2-rh/2)){
     .style("width", rw + "px") // Set the width to match the rect
     .style("height", rh + "px") // Set the height to match the rect
     .style("overflow-wrap", "break-word") // Enable word wrapping
-    .style("line-height",".9")
+    .style("line-height","1.05")
+    .style("font-size","12px")
+    .style("text-align","center")
+    .style("padding","0 3px")
     .style("display","flex")
     .style("justify-content","center")
     .style("align-items","center")
@@ -197,6 +201,7 @@ function addNode(pName, pOrder, parallels, xx=20, yy=(HEIGHT/2-rh/2)){
       .attr('id',(pName.replace(' ','-').toLowerCase()+'-'+pOrder))
       .attr('class','process-node process-node-parallel-'+pOrder)
       .attr('process-order',pOrder)
+      .attr('process-code',code || (getProcessInfoFromProcessName(pName) || {}).code)
       .attr("transform", "translate(" + (x(pOrder))+ "," + y(parallels) + ")") 
       .style("cursor", "pointer")
 
@@ -220,7 +225,10 @@ function addNode(pName, pOrder, parallels, xx=20, yy=(HEIGHT/2-rh/2)){
         .style("width", rw + "px") // Set the width to match the rect
         .style("height", rh + "px") // Set the height to match the rect
         .style("overflow-wrap", "break-word") // Enable word wrapping
-        .style("line-height",".9")
+        .style("line-height","1.05")
+        .style("font-size","12px")
+        .style("text-align","center")
+        .style("padding","0 3px")
         .style("display","flex")
         .style("justify-content","center")
         .style("align-items","center")
@@ -258,26 +266,41 @@ return yes
 
 function runSequentially(ind=1){
     const pipelineStatus = document.getElementsByClassName('pipeline-status')[0]
-    const btnStop = document.getElementById('btn-stop')  
+    const btnStop = document.getElementById('btn-stop')
+
+    if(ind===1 && currentPipeline.approvalAtOrder)
+        clearApprovalDecision(currentPipeline.pipelineId)  // a new run asks for a new decision
 
     if(getMaxProcessOrder() < ind){
         console.log('all done')
         const pipelineStatus = document.getElementsByClassName('pipeline-status')[0]
         pipelineStatus.textContent = 'COMPLETE'
-        const btnStop = document.getElementById('btn-stop')  
+        const btnStop = document.getElementById('btn-stop')
         btnStop.classList.add('d-none')
-        const btnRerun = document.getElementById('btn-rerun')  
-        btnRerun.classList.remove('d-none') 
+        const btnRerun = document.getElementById('btn-rerun')
+        btnRerun.classList.remove('d-none')
+        if(approvalDecision && currentApproval)
+            showToast(currentApproval.toast)
         return
     }
-    
+
     const allProcesses = document.querySelectorAll(`[process-order]`); //get all alloted orders that can have multiple processes running in them parallelly
     const processesInCurrentSlot = []
     allProcesses.forEach(p=>{
         if(p.getAttribute('process-order')==(ind))
             processesInCurrentSlot.push(p)
     })
-    debugger 
+
+        // approval step: pause here until the Project Manager decides in the approval panel
+        if(isWaitingForApproval(ind)){
+            for(const p of processesInCurrentSlot){
+                p.querySelector('rect').style.setProperty('stroke', approvalWaitingColor, 'important')
+                p.querySelector('rect').setAttribute('stroke-dasharray', '6 3')
+            }
+            pipelineStatus.textContent = 'WAITING FOR APPROVAL'
+            openApprovalPanel()
+            return
+        }
 
         for(const p of processesInCurrentSlot){
             p.querySelector('rect').style.setProperty('stroke', 'orange', 'important')
@@ -298,6 +321,24 @@ function runSequentially(ind=1){
                 }
             },(2000+Math.random()*3000)) 
         }    
+}
+
+const approvalWaitingColor = '#f0a500'  // amber
+
+function isWaitingForApproval(order){
+    return currentPipeline.approvalAtOrder === order && !approvalDecision
+        && new URLSearchParams(window.location.search).get('running') === 'true'
+}
+
+// called by the approval panel once the Project Manager has decided
+function continueAfterApproval(){
+    const order = currentPipeline.approvalAtOrder
+    for(const p of document.querySelectorAll(`[process-order='${order}']`)){
+        p.querySelector('rect').removeAttribute('stroke-dasharray')
+        p.querySelector('rect').style.stroke = 'limegreen'
+    }
+    document.getElementsByClassName('pipeline-status')[0].textContent = 'RUNNING'
+    runSequentially(order+1)
 }
 
 function rerunProcess(){
@@ -330,38 +371,41 @@ function fetchConfigOfCurrentPipeline(){
 
     pipeName.textContent = currentPipeline.pipelineName
 
-    if(currentPipeline.pipelineId>3) 
-    {
-        currentPipeline.executions =  localStorage.getItem(db_key_pipelines+currentPipeline.pipelineName+'-'+currentPipeline.pipelineId)?JSON.parse(localStorage.getItem(db_key_pipelines+currentPipeline.pipelineName+'-'+currentPipeline.pipelineId)).executions  : []
-        
-        setTimeout(()=>{       
-            currentPipeline.executions.forEach(exec=>{
-            selectedProcesses =  exec
-            addProcess()
-        })
-        if(new URLSearchParams(url).get('running')=='true')
-            runSequentially()
-        },500)
-    return
-    }
+    const isRunning = new URLSearchParams(url).get('running')=='true'
 
-    fetch(jsonPipelines)
-    .then(response=>response.json())
-    .then(pipeline => {
+    // pipelines defined in pipelines.json load from there, pipelines created in the UI from localStorage
+    Promise.all([
+        fetch(jsonPipelines).then(response=>response.json()),
+        getApproval(currentPipeline.pipelineId)
+    ])
+    .then(([pipelines, approval]) => {
         clearSVG()
- 
-        const filteredData = pipeline.filter(d=>{
-            return d.pipelineId == currentPipeline.pipelineId
-        })
 
-        currentPipeline.executions = filteredData[0]['executions']?filteredData[0]['executions']: []
-        
-        
+        const fromJson = pipelines.find(d=> d.pipelineId == currentPipeline.pipelineId)
+        if(fromJson){
+            currentPipeline.executions = fromJson.executions || []
+            currentPipeline.approvalAtOrder = fromJson.approvalAtOrder
+        }else{
+            const saved = localStorage.getItem(db_key_pipelines+currentPipeline.pipelineName+'-'+currentPipeline.pipelineId)
+            currentPipeline.executions = saved ? JSON.parse(saved).executions : []
+        }
+        currentApproval = currentPipeline.approvalAtOrder ? approval : null
+
+        const maxOrder = Math.max(0, ...currentPipeline.executions.map(exec=> exec.order))
+        setupColumns(Math.max(MIN_COLUMNS, maxOrder))
+
         currentPipeline.executions.forEach(exec=>{
             selectedProcesses =  exec
             addProcess()
         })
-        if(new URLSearchParams(url).get('running')=='true')
+
+        const demoHint = document.getElementById('demo-hint')
+        if(demoHint && currentApproval && currentApproval.hint && !isRunning){
+            demoHint.textContent = currentApproval.hint
+            demoHint.classList.remove('d-none')
+        }
+
+        if(isRunning)
             runSequentially()
     })}
 
@@ -393,14 +437,14 @@ function addProcess(isManualAdd=false) {
         const processCount = parallelCounter
         yLinearBand(processCount)
          selectedProcesses.process.forEach((p,i) => {
-            queueProcess(p.name, executionOrder, parallelCounter--)
+            queueProcess(p.name, executionOrder, parallelCounter--, p.code)
             if(isManualAdd){
                 btnSave.removeAttribute("disabled");
             }
         });     
     }
     else{ 
-        queueProcess(selectedProcesses.process[0].name,executionOrder)
+        queueProcess(selectedProcesses.process[0].name, executionOrder, 0, selectedProcesses.process[0].code)
         if(isManualAdd){
             btnSave.removeAttribute("disabled");
         }

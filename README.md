@@ -8,9 +8,10 @@ DataJet lets you build a workflow from reusable process steps, configure each st
 
 ---
 
-**Live demo:** https://amatyapratik.github.io/datajet/frontend/index.html?pipelineName=pipeline-1&pipelineId=2
+**Live demos** (click ▶ to start the run):
 
-(Click ▶ to start the run)
+- Pipeline with a failing step: https://amatyapratik.github.io/datajet/frontend/index.html?pipelineName=pipeline-1&pipelineId=2
+- AI-assisted requirements check with one-click approval: https://amatyapratik.github.io/datajet/frontend/index.html?pipelineName=requirements-compliance-check&pipelineId=5
 
 > **Note:** This is a UI prototype. The run, the logs and the QC report use simulated data. The real process execution (database jobs, Jira and email integrations) is not part of this repository.
 
@@ -18,7 +19,7 @@ The sample setup is an automotive manufacturer running data pipelines for its de
 
 ## What it does
 
-- **Build a pipeline:** choose processes from the list (Schema Data Transfer, Data Load, Custom Task, Jira Task, Data Scrub, Email Notifier, PPAP Review, Scrub QC) and connect them into a workflow.
+- **Build a pipeline:** choose processes from the list (for example Data Load, Jira Task, Data Scrub, Email Notifier, RAG Retrieval, LLM Compliance Check, PM Approval) and connect them into a workflow.
 - **Run steps in sequence or in parallel:** for example, Email Notifier and Data Scrub start at the same time once Jira Task has finished.
 - **Configure each step:** click a node to set its properties, such as source and target schema, a custom script, a Jira ticket ID and phase, email recipients, or which QC checks to run.
 - **See per-step logs:** each step has its own Logs tab.
@@ -34,20 +35,27 @@ The sample setup is an automotive manufacturer running data pipelines for its de
 5. Click **Rerun Process**. The pipeline continues until every step is green and the status is `COMPLETE`.
 6. Click *Scrub QC*, then the eye icon, to open the QC report.
 
-## Example use case: AI-assisted requirements check
+## Demo: AI-assisted requirements check
 
-The same pipeline model fits an AI review workflow, for example checking task updates against a large requirements list:
+A project manager gets many task updates from testers, safety engineers and document owners, and has to check each one against a long requirements list. The `requirements-compliance-check` pipeline does the check and leaves him a single decision:
 
-| Step | Role in the workflow |
-|---|---|
-| Trigger | A Jira ticket is updated |
-| Load requirements | Load the relevant part of the requirements list |
-| Custom Task → RAG + LLM check | Retrieve the matching requirements and return a verdict (fulfilled / not fulfilled / information missing) with the requirement IDs it is based on |
-| Jira Task | Write the verdict back to the ticket |
-| Email Notifier ∥ Risk/Problem entry | Notify the employee, and in parallel create a risk or problem entry if the update describes one |
-| QC report | A dashboard of verdicts, open risks and problems |
+| Order | Step | Role in the workflow |
+|---|---|---|
+| 1 | Jira Update Trigger | A Jira ticket gets a comment or status change |
+| 2 | Fetch Requirements | Load the requirements page and the attached test report from Confluence |
+| 3 | RAG Retrieval | Find the requirements and acceptance scenarios that match the update |
+| 4 | LLM Compliance Check | Return a verdict (fulfilled / not fulfilled / information missing) with the requirement IDs it is based on |
+| 5 | PM Approval | The run pauses; an approval panel shows the evidence and the AI recommendation |
+| 6 | Jira Task ∥ Email Notifier ∥ Risk Problem Log | Post the decision to the ticket, notify the assignee and, on rejection, log a problem entry |
+| 7 | Compliance Report | Report with the checked requirements and the final decision |
 
-A failed or uncertain check stops the pipeline, so a person can review it and then rerun the step.
+Walkthrough:
+
+1. Open the demo and click ▶. The steps turn green one by one.
+2. At *PM Approval* the run stops (amber) and the approval panel opens.
+3. Click **✓ Approve work**, or **↩ Reject with feedback**, edit the AI-drafted feedback and click **Send to Jira**.
+4. The run finishes; the logs of *Jira Task*, *Email Notifier* and *Risk Problem Log* show what happened for your decision.
+5. Click *Compliance Report*, then the eye icon, to see the report with the decision.
 
 ## Tech stack
 

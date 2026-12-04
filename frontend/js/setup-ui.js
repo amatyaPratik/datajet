@@ -34,13 +34,16 @@ function setupXxsScaleBand(data, dataKey){
     .paddingOuter(.2) 
 }
 
-function recalculateXxsScale(maxOrder){
+// one column per execution order; at least MIN_COLUMNS so short pipelines keep their spacing
+const MIN_COLUMNS = 7
+
+function setupColumns(count){
     //setup the x-axis position function / scale
-    x = d3.scaleBand()  
-    .domain([1,maxOrder])
-    .range([0,WIDTH])
+    x = d3.scaleBand()
+    .domain(d3.range(1, count+1))
+    .range([0,WIDTH-rw])   // leave room for the last node's width
     .paddingInner(1.)
-    .paddingOuter(.2) 
+    .paddingOuter(.2)
 }
 // Function to fetch and populate select options
 function populateProcessSelect() { 
@@ -54,8 +57,6 @@ function populateProcessSelect() {
         .then(data => {
             totalProcesses = data.length
 
-            setupXxsScaleBand(data, 'pid')
-            
             // Loop through the options array and create <option> elements
             data.forEach(optionText => {
                 //debugger
@@ -194,7 +195,7 @@ function yLinearBand(count){
     // .range([HEIGHT-rh/2, rh/2]);
 
     y= d3.scaleBand()
-    .domain([1,count])
+    .domain(d3.range(1, count+1))
     .range([rh+margin.TOP, HEIGHT-rh]) // Available vertical space
     .padding(0.5); // Adjust the padding as needed (0.1 for a small gap between bands)
 }
@@ -219,73 +220,99 @@ function hideAllProcessDialogControls(){
     }
 }
 
-function openProcessModal(e){ 
-    
+function showProcessDialogControls(className){
     const processConfigModal = document.getElementById('process-config-modal')
-    
-    const generalControls = processConfigModal.getElementsByClassName('general-tab-prop')
-    const dataloadControls = processConfigModal.getElementsByClassName('dataload-tab-prop')
-    const datascrubControls = processConfigModal.getElementsByClassName('datascrub-tab-prop')
-    const jirataskControls = processConfigModal.getElementsByClassName('jiratask-tab-prop')
-    const emailControls = processConfigModal.getElementsByClassName('email-tab-prop')
-    const scrubQcControls = processConfigModal.getElementsByClassName('scrubqc-tab-prop')
-    const customControls = processConfigModal.getElementsByClassName('custom-task-tab-prop')
-
-    console.log('dataloadControls: ',dataloadControls)
-
-
-
-    switch(e.target.textContent){
-        case 'Data Load':
-            hideAllProcessDialogControls()
-            for(c of dataloadControls){  // hide all controls first
-                c.classList.remove('d-none')
-            }
-            break;
-
-        case 'Data Scrub':
-            hideAllProcessDialogControls()
-            for(c of datascrubControls){  // hide all controls first
-                c.classList.remove('d-none')
-            }
-            break;
-        
-        case 'Jira Task':
-            hideAllProcessDialogControls()
-            for(c of jirataskControls){  // hide all controls first
-                c.classList.remove('d-none')
-            }
-            break;
-
-        case 'Email Notifier':
-            hideAllProcessDialogControls()
-            for(c of emailControls){  // hide all controls first
-                c.classList.remove('d-none')
-            }
-            break
-        case 'Scrub QC':
-            hideAllProcessDialogControls()
-            for(c of scrubQcControls){  // hide all controls first
-                c.classList.remove('d-none')
-            }
-            break
-        case 'Custom Task':
-            hideAllProcessDialogControls()
-            for(c of customControls){  // hide all controls first
-                c.classList.remove('d-none')
-            }
-            break
-        case 'Schema Data Transfer':
-        case 'Custom Task':
-        case 'Scrub QC':
-        case 'PPAP Review':
-            hideAllProcessDialogControls()
-            for(c of generalControls){  // hide all controls first
-                c.classList.remove('d-none')
-            }
-
+    hideAllProcessDialogControls()
+    for(const c of processConfigModal.getElementsByClassName(className)){
+        c.classList.remove('d-none')
     }
- 
+}
+
+// read-only, pre-filled fields from processConfigs (process-details.js)
+function renderGeneratedConfig(fields){
+    const container = document.getElementById('generated-config')
+    container.innerHTML = fields.map((field, i) => {
+        const id = 'generated-field-' + i
+        if(Array.isArray(field.value))
+            return `<div class="form-group row generated-tab-prop">
+                        <span class="col-4">${escapeHtml(field.label)}</span>
+                        <ul class="col-7 list-unstyled mb-0 text-left">
+                            ${field.value.map(v => `<li><i class="fa-solid fa-square-check text-success"></i> ${escapeHtml(v)}</li>`).join('')}
+                        </ul>
+                    </div>`
+        return `<div class="form-group row generated-tab-prop">
+                    <label class="col-4" for="${id}">${escapeHtml(field.label)}</label>
+                    <input type="text" id="${id}" class="form-control col-7" readonly value="${escapeHtml(field.value)}">
+                </div>`
+    }).join('')
+}
+
+function renderProcessLogs(code){
+    const logsList = document.getElementById('process-logs-list')
+    if(!logsList) return
+    const lines = (typeof approvalLogsFor === 'function' && approvalLogsFor(code))
+        || processLogs[code]
+        || ['No logs yet.']
+    logsList.innerHTML = ''
+    lines.forEach(entry => {
+        const li = document.createElement('li')
+        li.textContent = formatLogLine(entry)
+        logsList.appendChild(li)
+    })
+
+    // the rerun demo only applies to pipelines without an approval step
+    const btnRerunProcess = document.getElementById('btn-rerun-process')
+    if(btnRerunProcess) btnRerunProcess.classList.toggle('d-none', Boolean(currentPipeline.approvalAtOrder))
+}
+
+function openProcessModal(e){
+
+    const processConfigModal = document.getElementById('process-config-modal')
+
+    const node = e.target.closest('.process-node')
+    const code = node ? node.getAttribute('process-code') : ''
+
+    // the waiting approval node reopens the approval panel
+    if(node && node.querySelector('rect').hasAttribute('stroke-dasharray') && typeof openApprovalPanel === 'function' && !approvalDecision){
+        openApprovalPanel()
+        return
+    }
+
+    switch(code){
+        case 'data-load':
+            showProcessDialogControls('dataload-tab-prop')
+            break
+        case 'data-scrub':
+            showProcessDialogControls('datascrub-tab-prop')
+            break
+        case 'jira-task':
+            showProcessDialogControls('jiratask-tab-prop')
+            break
+        case 'email-notifier':
+            showProcessDialogControls('email-tab-prop')
+            break
+        case 'scrub-qc':
+            showProcessDialogControls('scrubqc-tab-prop')
+            break
+        case 'custom-load':
+            showProcessDialogControls('custom-task-tab-prop')
+            break
+        default:
+            if(processConfigs[code]){
+                renderGeneratedConfig(processConfigs[code])
+                showProcessDialogControls('generated-tab-prop')
+            }else{
+                showProcessDialogControls('general-tab-prop')   // schema-data-transfer, ppap-review, ...
+            }
+    }
+
+    const viewLink = document.getElementById('view-process-link')
+    viewLink.href = code === 'compliance-report'
+        ? './pages/compliance-report.html?pipelineId=' + encodeURIComponent(currentPipeline.pipelineId)
+        : './pages/scrub-qc.html'
+
+    renderProcessLogs(code)
+
     processConfigModal.showModal()
 }
 
@@ -321,7 +348,7 @@ const margin = {TOP:10, LEFT:10, RIGHT: 10, BOTTOM:10}
 const WIDTH = 1000-margin.LEFT-margin.RIGHT
 const HEIGHT = 500-margin.TOP-margin.BOTTOM
 
-const rw = 80
+const rw = 96   // wide enough for labels like "Requirements" at 12px
 const rh = 50
 
 const svg = d3.select('#chart-area')
@@ -330,7 +357,9 @@ const svg = d3.select('#chart-area')
 .attr('width', WIDTH + margin.LEFT + margin.RIGHT)   //WIDTH + margin.LEFT + margin.RIGHT
 
 const g = svg.append('g')
-.attr('transform',`translate(${margin.LEFT},${margin.TOP})`) 
+.attr('transform',`translate(${margin.LEFT},${margin.TOP})`)
+
+setupColumns(MIN_COLUMNS)
 
 function clearSVG(){
         // Get a reference to the <svg> element

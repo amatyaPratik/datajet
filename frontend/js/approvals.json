@@ -1,0 +1,69 @@
+{
+    "5": {
+        "pipelineName": "requirements-compliance-check",
+        "ticket": "ADP-1423",
+        "title": "Review: ADP-1423 · Lane Keeping Assist – Test drive LKA-04",
+        "hint": "Demo: click ▶ Run. You will be asked to approve the work at the end. All data is simulated.",
+        "update": {
+            "text": "Test drive scenario LKA-04 completed, report uploaded to Confluence.",
+            "assignee": "J. Hoffmann (Vehicle Testing)",
+            "submitted": "today"
+        },
+        "source": "Requirements fetched from Confluence: ADP / Lane Keeping Assist – System Requirements v3.2 (412 requirements, 38 acceptance scenarios)",
+        "verdict": {
+            "label": "INFORMATION MISSING",
+            "confidence": 0.62,
+            "recommendation": "Reject with feedback"
+        },
+        "tables": [
+            {
+                "title": "Acceptance scenarios",
+                "columns": ["ID", "Description", "Status", "Evidence"],
+                "rows": [
+                    { "id": "AS-LKA-04-01", "text": "Dry road, 80 km/h, straight", "status": "fulfilled", "evidence": "Report p. 3" },
+                    { "id": "AS-LKA-04-02", "text": "Night drive, 100 km/h", "status": "fulfilled", "evidence": "Report p. 5" },
+                    { "id": "AS-LKA-04-03", "text": "Wet road, 80 km/h", "status": "not-fulfilled", "evidence": "No test data found" },
+                    { "id": "AS-LKA-04-04", "text": "Curve radius 250 m", "status": "fulfilled", "evidence": "Report p. 7" }
+                ]
+            },
+            {
+                "title": "Requirements",
+                "columns": ["ID", "Requirement", "Status", "Evidence"],
+                "rows": [
+                    { "id": "REQ-LKA-012", "text": "Lateral deviation ≤ 0.3 m", "status": "fulfilled", "evidence": "Report p. 4" },
+                    { "id": "REQ-LKA-015", "text": "Takeover warning within 1.5 s", "status": "fulfilled", "evidence": "Report p. 6" },
+                    { "id": "REQ-LKA-021", "text": "Test data archived with traceable ID", "status": "fulfilled", "evidence": "Archive ID TD-55821" },
+                    { "id": "REQ-LKA-030", "text": "Wet-road validation performed", "status": "not-fulfilled", "evidence": "Missing" },
+                    { "id": "REQ-LKA-044", "text": "Report signed off by test lead", "status": "unclear", "evidence": "No signature found" }
+                ]
+            },
+            {
+                "title": "Process checks",
+                "columns": ["Check", "Status"],
+                "rows": [
+                    { "text": "Traceability link ticket ↔ requirements", "status": "fulfilled" },
+                    { "text": "Test report attached", "status": "fulfilled" },
+                    { "text": "Reviewer assigned", "status": "fulfilled" }
+                ]
+            }
+        ],
+        "feedbackDraft": "Thanks for the update. Before acceptance, please add: (1) test data for wet-road scenario AS-LKA-04-03 / REQ-LKA-030, (2) the test lead's sign-off on the report (REQ-LKA-044).",
+        "footer": "Your decision is posted to Jira ADP-1423 and the assignee is notified.",
+        "note": "Simulation with sample data.",
+        "toast": "ADP-1423 updated in Jira ✓",
+        "decisionLogs": {
+            "approved": {
+                "jira-task": ["ADP-1423 transitioned to 'Accepted'; approval comment posted by compliance-bot on behalf of Project Manager."],
+                "email-notifier": ["Assignee notified: work accepted."],
+                "risk-problem-log": ["No new entries."],
+                "compliance-report": ["Compliance report generated. Final decision: Approved."]
+            },
+            "rejected": {
+                "jira-task": ["ADP-1423 transitioned to 'Rework'; feedback posted as comment; sub-task ADP-1431 'Provide wet-road test data' created."],
+                "email-notifier": ["Assignee notified with feedback."],
+                "risk-problem-log": ["Problem entry PRB-087 created: missing wet-road validation for REQ-LKA-030 (owner: J. Hoffmann, due in 5 days)."],
+                "compliance-report": ["Compliance report generated. Final decision: Rejected with feedback."]
+            }
+        }
+    }
+}

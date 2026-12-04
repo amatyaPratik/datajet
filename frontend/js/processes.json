@@ -1,42 +1,17 @@
 [
-    {
-        "name":"Schema Data Transfer",
-        "code":"schema-data-transfer",
-        "pid":1
-    },
-    {   
-        "name":"Data Load",
-        "code":"data-load",
-        "pid":2
-    },
-    {
-        "name":"Custom Task",
-        "code":"custom-load",
-        "pid":3
-    },
-    {
-        "name":"Jira Task",
-        "code":"jira-task",
-        "pid":4
-    },
-    {
-        "name":"Data Scrub",
-        "code":"data-scrub",
-        "pid":5
-    },
-    {
-        "name":"Email Notifier",
-        "code":"email-notifier", 
-        "pid":6
-    },
-    {
-        "name":"PPAP Review",
-        "code":"ppap-review",
-        "pid":7
-    },
-    {
-        "name":"Scrub QC",
-        "code":"scrub-qc",
-        "pid":7
-    }
+    {"name": "Schema Data Transfer", "code": "schema-data-transfer", "pid": 1},
+    {"name": "Data Load", "code": "data-load", "pid": 2},
+    {"name": "Custom Task", "code": "custom-load", "pid": 3},
+    {"name": "Jira Task", "code": "jira-task", "pid": 4},
+    {"name": "Data Scrub", "code": "data-scrub", "pid": 5},
+    {"name": "Email Notifier", "code": "email-notifier", "pid": 6},
+    {"name": "PPAP Review", "code": "ppap-review", "pid": 7},
+    {"name": "Scrub QC", "code": "scrub-qc", "pid": 8},
+    {"name": "Jira Update Trigger", "code": "jira-update-trigger", "pid": 9},
+    {"name": "Fetch Requirements", "code": "fetch-requirements", "pid": 10},
+    {"name": "RAG Retrieval", "code": "rag-retrieval", "pid": 11},
+    {"name": "LLM Compliance Check", "code": "llm-compliance-check", "pid": 12},
+    {"name": "PM Approval", "code": "pm-approval", "pid": 13},
+    {"name": "Risk Problem Log", "code": "risk-problem-log", "pid": 14},
+    {"name": "Compliance Report", "code": "compliance-report", "pid": 15}
 ]

@@ -60,7 +60,7 @@
                 "process":[{
                     "name":"Scrub QC",
                     "code":"scrub-qc",
-                    "pid":7
+                    "pid":8
                 }]
             }
         ]
@@ -106,7 +106,7 @@
                     "process":[{
                         "name":"Scrub QC",
                         "code":"scrub-qc",
-                        "pid":7
+                        "pid":8
                     }]
                 }
             ]
@@ -136,9 +136,27 @@
                 "process":[{
                     "name":"Scrub QC",
                     "code":"scrub-qc",
-                    "pid":7
+                    "pid":8
                 }]
             }
+        ]
+    },
+    {
+        "pipelineName": "requirements-compliance-check",
+        "pipelineId": 5,
+        "approvalAtOrder": 5,
+        "executions": [
+            { "order": 1, "process": [{ "name": "Jira Update Trigger",  "code": "jira-update-trigger",  "pid": 9 }] },
+            { "order": 2, "process": [{ "name": "Fetch Requirements",   "code": "fetch-requirements",   "pid": 10 }] },
+            { "order": 3, "process": [{ "name": "RAG Retrieval",        "code": "rag-retrieval",        "pid": 11 }] },
+            { "order": 4, "process": [{ "name": "LLM Compliance Check", "code": "llm-compliance-check", "pid": 12 }] },
+            { "order": 5, "process": [{ "name": "PM Approval",          "code": "pm-approval",          "pid": 13 }] },
+            { "order": 6, "process": [
+                { "name": "Jira Task",        "code": "jira-task",        "pid": 4 },
+                { "name": "Email Notifier",   "code": "email-notifier",   "pid": 6 },
+                { "name": "Risk Problem Log", "code": "risk-problem-log", "pid": 14 }
+            ]},
+            { "order": 7, "process": [{ "name": "Compliance Report",    "code": "compliance-report",    "pid": 15 }] }
         ]
     }
 ]

@@ -236,3 +236,103 @@ label.blue-checkbox input[type="checkbox"] {
             left: 24px; /* Adjust horizontal position */
             color: white; /* Set checkmark color to white */
         }
+/* ---------- demo hint, approval panel, toast ---------- */
+
+.demo-hint{
+    color: gray;
+    font-style: oblique;
+    margin-top: -1rem;
+}
+
+dialog#approval-modal{
+    width: min(760px, 92vw);
+    max-height: 88vh;
+    border-radius: 8px;
+    padding: 14px 22px;
+    border: 1px solid gainsboro;
+    text-align: left;
+}
+
+.approval-update blockquote{
+    border-left: 3px solid steelblue;
+    padding-left: .75rem;
+    font-style: oblique;
+}
+
+.approval-verdict{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem 1.25rem;
+    padding: .6rem .8rem;
+    margin: .5rem 0;
+    background: #f7f7f7;
+    border-radius: 6px;
+}
+
+.verdict-badge{
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .02em;
+    padding: .2rem .6rem;
+    border-radius: 4px;
+    color: white;
+    background: gray;
+}
+.verdict-badge.verdict-information-missing{ background: #f0a500; color: #2b2100; }
+.verdict-badge.verdict-fulfilled{ background: #198754; }
+.verdict-badge.verdict-not-fulfilled{ background: crimson; }
+
+.approval-table{
+    font-size: .875rem;
+}
+.approval-table th{
+    font-weight: 500;
+    color: gray;
+    border-top: 0;
+}
+
+.status-fulfilled{ color: #198754; }
+.status-not-fulfilled{ color: crimson; }
+.status-unclear{ color: #b07800; }
+
+.approval-summary{
+    font-weight: 600;
+    margin: .75rem 0;
+}
+
+.approval-decision-bar{
+    position: sticky;
+    bottom: -14px;          /* cancel the dialog's bottom padding */
+    margin-bottom: -14px;
+    padding: .25rem 0 .9rem;
+    background: white;
+    border-top: 1px solid gainsboro;
+    box-shadow: 0 -6px 10px -8px rgba(0,0,0,.25);
+}
+.approval-decision-bar .approval-summary{
+    margin: .5rem 0;
+}
+
+.approval-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+}
+
+.dj-toast{
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 1100;
+    padding: .75rem 1.1rem;
+    border-radius: 6px;
+    background: #198754;
+    color: white;
+    font-weight: 500;
+    box-shadow: 0 4px 14px rgba(0,0,0,.2);
+    transition: opacity .5s ease;
+}
+.dj-toast.dj-toast-hide{
+    opacity: 0;
+}

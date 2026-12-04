@@ -28,6 +28,7 @@
 					<i class="fa-solid fa-rotate-right"></i>
 				</button>
 			</div>
+			<p id="demo-hint" class="demo-hint d-none"></p>
 			<div style="display: flex; justify-content: center; align-items: center;">
 				<div class="border-1" style="width: 75vw;">
 					<div id="chart-area" class="bg-light"></div>
@@ -67,7 +68,7 @@
 				<span onclick="openDialogTab(1)" class="dialog-tab" style="color:steelblue;"> Process Config </span> 
 				<span onclick="openDialogTab(2)" class="dialog-tab"> Logs </span> 
 				<span class="ml-auto font-3xl">
-					<button type="button" title="View Complete Process" class="display-1 btn btn-lg bg-none px-2 py-1" formmethod="dialog"><a href="./pages/scrub-qc.html"><i class="fa-regular fa-eye"></i></a></button>
+					<button type="button" title="View Complete Process" class="display-1 btn btn-lg bg-none px-2 py-1" formmethod="dialog"><a href="./pages/scrub-qc.html" id="view-process-link"><i class="fa-regular fa-eye"></i></a></button>
 					<button type="submit" class="display-1 btn btn-lg bg-none text-danger px-2 py-1" formmethod="dialog"><i class="fa-solid fa-xmark"></i></button>
 				</span>
 			</h6>
@@ -167,21 +168,23 @@
 						<input type="checkbox" name="report2" id="report2" class="form-control col">
 					</div> 
 
+				<!-- read-only config of the newer processes, rendered from process-details.js -->
+				<div id="generated-config"></div>
+
 				<button type="submit" class="mt-2 btn btn-primary" id="save-process-config">Save</button>
 			</div> 
 		</form>  
 		<div class="tab-process-logs"> 
-			<ul style="height: 300px; overflow: auto;">
-				<li>03/22 08:51:01 INFO   :.main: *************** Oracle Agent started ***************</li>
-				<li>03/22 08:51:01 INFO   :..settcpimage: Associate with Oracle: JDBC</li>
-				<li>03/22 08:51:02 INFO   :..reg_process: registering process w</li>
-				<li>03/22 08:51:06 TRACE  :...read_physical_netif: Schema list entries returned = 7</li>
-				<li>03/22 08:51:06 INFO   :...read_physical_space: checking available disk space</li>
-				<li>03/22 08:51:56 ERROR   :...DATA LOAD FAILED !!!</li>
-			</ul>
-			<button class="btn btn-warning position-absolute mb-0 fw-bold mt-2" style="bottom: 1rem;" onclick="rerunProcess()">Rerun Process</button>
+			<!-- filled per process from process-details.js -->
+			<ul id="process-logs-list" style="height: 300px; overflow: auto;"></ul>
+			<button class="btn btn-warning position-absolute mb-0 fw-bold mt-2" style="bottom: 1rem;" onclick="rerunProcess()" id="btn-rerun-process">Rerun Process</button>
 		</div>
-	</dialog>	
+	</dialog>
+
+	<!-- one-click approval, content from js/approvals.json -->
+	<dialog id="approval-modal">
+		<div id="approval-content"></div>
+	</dialog>
 
 	<!-- External JS libraries -->
 	<!-- <script src="https://d3js.org/d3.v5.min.js"></script> -->
@@ -191,6 +194,8 @@
 	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js" integrity="sha384-wfSDF2E50Y2D1uUdj0O3uMBJnjuUD4Ih7YwaYd1iqfktj0Uod8GCExl3Og8ifwB6" crossorigin="anonymous"></script>
 	<!-- Custom JS --> 
     <script src="./js/setup-ui.js"></script>
+    <script src="./js/process-details.js"></script>
+    <script src="./js/approval-panel.js"></script>
     <script src="./js/processes.js"></script>
     <!-- <script src="./client.js"></script> -->
 	
