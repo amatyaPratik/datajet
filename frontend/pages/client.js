@@ -124,10 +124,10 @@ function addPipeline(){
     pipelinesTableBody.innerHTML += `
                                     <tr>
                                         <td>${trCount+1}</td>
-                                        <td><a href="/index.html?pipelineName=${newPipeLineName}&pipelineId=${trCount+1}">${newPipeLineName}</a></td>
+                                        <td><a href="${pipelinePageURL(newPipeLineName, trCount+1)}">${newPipeLineName}</a></td>
                                         <td>
                                             <button class="btn-run-pipeline" disabled>
-                                                <a href="/datajet/frontend/index.html?pipelineName=${newPipeLineName}&pipelineId=${trCount+1}&running=true" style="pointer-events:none;">
+                                                <a href="${pipelinePageURL(newPipeLineName, trCount+1, true)}" style="pointer-events:none;">
                                                     <i class="fa-solid fa-play"></i>
                                                 </a>
                                             </button>

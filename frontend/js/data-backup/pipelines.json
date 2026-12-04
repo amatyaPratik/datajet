@@ -22,8 +22,8 @@
                 "pid":3
             },
             {
-                "name":"Imputed claims",
-                "code":"imputed-claims",
+                "name":"Warranty Claims",
+                "code":"warranty-claims",
                 "status":"complete",
                 "pid":4
             },
@@ -34,14 +34,14 @@
                 "pid":5
             },
             {
-                "name":"Prelim",
-                "code":"prelim",
+                "name":"Pre-Series Report",
+                "code":"pre-series-report",
                 "status":"complete",
                 "pid":6
             },
             {
-                "name":"Gemini",
-                "code":"gemini",
+                "name":"PPAP Review",
+                "code":"ppap-review",
                 "status":"running",
                 "pid":7
             }
@@ -70,8 +70,8 @@
                 "pid":3
             },
             {
-                "name":"Imputed claims",
-                "code":"imputed-claims",
+                "name":"Warranty Claims",
+                "code":"warranty-claims",
                 "status":"failed",
                 "pid":4
             }

@@ -1,14 +1,14 @@
 {
-  "name": "d3-learning",
+  "name": "datajet",
   "version": "1.0.0",
-  "description": "getting acquainted with d3",
-  "main": "index.js",
+  "description": "Prototype pipeline builder for automating enterprise process workflows",
+  "private": true,
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "serve": "./node_modules/.bin/http-server",
+    "start": "http-server -p 8080 -c-1 -o /frontend/pages/clients.html",
+    "serve": "http-server -p 8080 -c-1",
     "xo-serve": "http-server -p 8080 --cors"
   },
-  "author": "pratik",
+  "author": "Pratik Amatya",
   "license": "ISC",
   "devDependencies": {
     "http-server": "^14.1.1"

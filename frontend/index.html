@@ -77,59 +77,59 @@
 				<!-- for Custom task -->
 				<div class="form-group row custom-task-tab-prop">
 					<label for="custom-sql" class="col-4">Custom Script</label>
-					<textarea name="custom-sql" class="col-7" id="custom-sql" cols="30" rows="10" style="font-size: 0.9 !important;">UPDATE /*+ PARALLEL(a,4)*/ IMPORT_TABLE_CLIENT1 a  SET status = 'checked' WHERE id = 1001
+					<textarea name="custom-sql" class="col-7" id="custom-sql" cols="30" rows="10" style="font-size: 0.9rem !important;">UPDATE /*+ PARALLEL(a,4)*/ DEALER_ORDERS_STG a SET status = 'checked' WHERE order_id = 1001
 					</textarea>
 				</div>
 
 				<div class="form-group row general-tab-prop custom-task-tab-prop">
-					<label class="col-4" for="prop1">Prop 1</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="property 1">
+					<label class="col-4" for="custom-prop1">Prop 1</label>
+					<input type="text" name="custom-prop1" id="custom-prop1" class="form-control col-7" placeholder="property 1">
 				</div>
 				<div class="form-group row general-tab-prop custom-task-tab-prop">
-					<label class="col-4" for="prop1">Prop 2</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="property 1">
+					<label class="col-4" for="custom-prop2">Prop 2</label>
+					<input type="text" name="custom-prop2" id="custom-prop2" class="form-control col-7" placeholder="property 2">
 				</div>
 
 				<!-- for Dataload process -->
 				<div class="form-group row dataload-tab-prop">
-					<label class="col-4" for="prop1">Source Schema</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="Enter Source Schema">
+					<label class="col-4" for="source-schema">Source Schema</label>
+					<input type="text" name="source-schema" id="source-schema" class="form-control col-7" placeholder="Enter Source Schema">
 				</div> 
 				<div class="form-group row dataload-tab-prop">
-					<label class="col-4" for="prop1">Target Schema</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="Enter Target Schema">
+					<label class="col-4" for="target-schema">Target Schema</label>
+					<input type="text" name="target-schema" id="target-schema" class="form-control col-7" placeholder="Enter Target Schema">
 				</div>
 				<div class="form-group row dataload-tab-prop">
-					<label class="col-4" for="prop1">Prop 3</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="property 1">
+					<label class="col-4" for="dataload-prop3">Prop 3</label>
+					<input type="text" name="dataload-prop3" id="dataload-prop3" class="form-control col-7" placeholder="property 3">
 				</div>
 				<div class="form-group row dataload-tab-prop">
-					<label class="col-4" for="prop1">Prop 4</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="property 1">
+					<label class="col-4" for="dataload-prop4">Prop 4</label>
+					<input type="text" name="dataload-prop4" id="dataload-prop4" class="form-control col-7" placeholder="property 4">
 				</div> 
 
 				<!-- for Datascrub process -->
 				<div class="form-group row datascrub-tab-prop">
-					<label class="col-4" for="prop1">Script location</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="Enter Script's location">
+					<label class="col-4" for="scrub-script-location">Script location</label>
+					<input type="text" name="scrub-script-location" id="scrub-script-location" class="form-control col-7" placeholder="Enter Script's location">
 				</div> 
 				<div class="form-group row datascrub-tab-prop">
-					<label class="col-4" for="prop1">Schema</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="Enter Schema">
+					<label class="col-4" for="scrub-schema">Schema</label>
+					<input type="text" name="scrub-schema" id="scrub-schema" class="form-control col-7" placeholder="Enter Schema">
 				</div> 
 
 				<!-- for jiratask process -->
 				<div class="form-group row jiratask-tab-prop">
-					<label class="col-4" for="prop1">Ticket ID</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="Enter JIRA ticket id">
+					<label class="col-4" for="jira-ticket-id">Ticket ID</label>
+					<input type="text" name="jira-ticket-id" id="jira-ticket-id" class="form-control col-7" placeholder="Enter JIRA ticket id">
 				</div> 
 				<div class="form-group row jiratask-tab-prop">
-					<label class="col-4" for="prop1">Phase</label>
-					<select name="jira-phase-select" id="">
+					<label class="col-4" for="jira-phase-select">Phase</label>
+					<select name="jira-phase-select" id="jira-phase-select">
 						<option value="-1" default>choose ticket phase</option>
 						<option value="import">import</option>
 						<option value="data scrub">data scrub</option>
-						<option value="gemini">gemini</option>
+						<option value="ppap review">ppap review</option>
 						<option value="proc1">proc1</option>
 						<option value="proc2">proc2</option>
 					</select>
@@ -137,34 +137,34 @@
 
 				<!-- for email process -->
 				<div class="form-group row email-tab-prop">
-					<label class="col-4" for="prop1">To</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="Enter recipent">
+					<label class="col-4" for="email-to">To</label>
+					<input type="text" name="email-to" id="email-to" class="form-control col-7" placeholder="Enter recipient">
 				</div> 
 				<div class="form-group row email-tab-prop">
-					<label class="col-4" for="prop1">CC</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="enter collaborators">
+					<label class="col-4" for="email-cc">CC</label>
+					<input type="text" name="email-cc" id="email-cc" class="form-control col-7" placeholder="enter collaborators">
 				</div> 
 				<div class="form-group row email-tab-prop">
-					<label class="col-4" for="prop1">Subject</label>
-					<input type="text" name="prop1" class="form-control col-7" placeholder="subject">
+					<label class="col-4" for="email-subject">Subject</label>
+					<input type="text" name="email-subject" id="email-subject" class="form-control col-7" placeholder="subject">
 				</div> 
 
 					<!-- for scrub qc process -->
 					<div class="form-group row scrubqc-tab-prop">
 						<label class="col" for="general-qc">General QC</label>
-						<input type="checkbox" name="general-qc" class="form-control col">
+						<input type="checkbox" name="general-qc" id="general-qc" class="form-control col">
 					</div> 
 					<div class="form-group row scrubqc-tab-prop">
-						<label class="col" for="group-qc">Group QC</label>
-						<input type="checkbox" name="group-qc" class="form-control col">
+						<label class="col" for="dealer-qc">Dealer QC</label>
+						<input type="checkbox" name="dealer-qc" id="dealer-qc" class="form-control col">
 					</div>
 					<div class="form-group row scrubqc-tab-prop">
 						<label class="col" for="report1">Report 1</label>
-						<input type="checkbox" name="report1" class="form-control col">
+						<input type="checkbox" name="report1" id="report1" class="form-control col">
 					</div>
 					<div class="form-group row scrubqc-tab-prop">
 						<label class="col" for="report2">Report 2</label>
-						<input type="checkbox" name="report2" class="form-control col">
+						<input type="checkbox" name="report2" id="report2" class="form-control col">
 					</div> 
 
 				<button type="submit" class="mt-2 btn btn-primary" id="save-process-config">Save</button>

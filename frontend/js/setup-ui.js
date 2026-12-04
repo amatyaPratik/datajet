@@ -1,7 +1,19 @@
-const jsonProcessesURL = '/datajet/frontend/js/processes.json';
-const jsonClientsURL = '/datajet/frontend/js/clients.json';
-const jsonPipelines = '/datajet/frontend/js/pipelines.json'
-const jsonRunningPipelines = '/datajet/frontend/js/running-pipelines.json'
+// URL of the frontend/ folder, derived from this script's own location so the
+// app works both on GitHub Pages (/datajet/frontend/) and a local server (/frontend/)
+const frontendBase = new URL('../', document.currentScript.src).href
+
+const jsonProcessesURL = frontendBase + 'js/processes.json';
+const jsonClientsURL = frontendBase + 'js/clients.json';
+const jsonPipelines = frontendBase + 'js/pipelines.json'
+const jsonRunningPipelines = frontendBase + 'js/running-pipelines.json'
+
+function clientPageURL(client){
+    return frontendBase + 'pages/client.html?clientName=' + encodeURIComponent(client.clientName) + '&clientId=' + encodeURIComponent(client.clientId)
+}
+
+function pipelinePageURL(pipelineName, pipelineId, running=false){
+    return frontendBase + 'index.html?pipelineName=' + encodeURIComponent(pipelineName) + '&pipelineId=' + encodeURIComponent(pipelineId) + (running ? '&running=true' : '')
+}
 
 const allClients = [] 
 
@@ -113,7 +125,7 @@ function populateClientList(clientsList=[]){
                 const li = document.createElement('li');
                 const a = document.createElement('a'); 
                 a.textContent = optionText.clientName;
-                a.href = '/datajet/frontend/pages/client.html?clientName='+optionText.clientName+'&clientId='+optionText.clientId; 
+                a.href = clientPageURL(optionText);
                 li.appendChild(a)
                 clientsUlElement.appendChild(li);
             });
@@ -126,7 +138,7 @@ function populateClientList(clientsList=[]){
             const li = document.createElement('li');
             const a = document.createElement('a'); 
             a.textContent = client.clientName;
-            a.href = '/datajet/frontend/pages/client.html?clientName='+client.clientName+'&clientId='+client.clientId; 
+            a.href = clientPageURL(client);
             li.appendChild(a)
             clientsUlElement.appendChild(li);
         })
@@ -156,14 +168,14 @@ function popuplatePipelinesTable(){
             const td2 = document.createElement('td');
             const a = document.createElement('a'); 
             a.textContent = p.pipelineName;
-            a.href = `/datajet/frontend/index.html?pipelineName=${p.pipelineName}&pipelineId=${p.pipelineId}`; 
+            a.href = pipelinePageURL(p.pipelineName, p.pipelineId);
 
             td2.appendChild(a)
             tr.appendChild(td2);
 
             tr.innerHTML += `<td>
                             <button class="btn-run-pipeline">
-                                <a href="/datajet/frontend/index.html?pipelineName=${p.pipelineName}&pipelineId=${p.pipelineId}&running=true">
+                                <a href="${pipelinePageURL(p.pipelineName, p.pipelineId, true)}">
                                     <i class="fa-solid fa-play"></i>
                                 </a>
                             </button>
@@ -266,7 +278,7 @@ function openProcessModal(e){
         case 'Schema Data Transfer':
         case 'Custom Task':
         case 'Scrub QC':
-        case 'Gemini':
+        case 'PPAP Review':
             hideAllProcessDialogControls()
             for(c of generalControls){  // hide all controls first
                 c.classList.remove('d-none')
