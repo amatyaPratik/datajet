@@ -70,7 +70,9 @@ After the decision, the *Email Notifier* step can send the reviewer a test email
 3. Under *Account → Security*, restrict requests to your site's domain and set a rate limit.
 4. Put the Service ID, Template ID and your **Public Key** into `frontend/js/email-config.js`.
 
-The approval panel then shows "Email me a confirmation of this decision".
+5. Add `&notify=1` to the link you send the reviewer, e.g. `…/index.html?pipelineName=requirements-compliance-check&pipelineId=5&notify=1`.
+
+Only links with `&notify=1` send a real email; they show "Email me a confirmation of this decision" in the approval panel. Without it, the email is only a preview, so visitors of the public demo never email the reviewer.
 
 ## Tech stack
 

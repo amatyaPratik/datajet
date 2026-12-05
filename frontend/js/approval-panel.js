@@ -156,8 +156,11 @@ function decisionLabel(decision){
 
 /* ---------- confirmation email (EmailJS, configured in email-config.js) ---------- */
 
+// Real emails go out only from links that carry &notify=1, so visitors of the public demo
+// do not email the template's recipient. Everyone else sees the email as a preview.
 function emailConfigured(){
     return typeof emailConfig !== 'undefined' && Boolean(emailConfig.serviceId && emailConfig.templateId && emailConfig.publicKey)
+        && new URLSearchParams(window.location.search).get('notify') === '1'
 }
 
 // The email the reviewer gets after deciding. Inline styles, because email clients ignore stylesheets.

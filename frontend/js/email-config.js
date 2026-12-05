@@ -6,7 +6,7 @@
  * EmailJS template, so this public page can only ever email that address. Setup: see README.
  */
 const emailConfig = {
-    serviceId: '',
-    templateId: '',
-    publicKey: ''
+    serviceId: 'service_nmvfa3m',
+    templateId: 'template_adn9h5m',
+    publicKey: 'MGVDLhHWN-XQpO16J'
 }
