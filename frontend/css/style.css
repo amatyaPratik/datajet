@@ -762,9 +762,15 @@ svg g.guide-highlight rect{
 }
 .guide-columns ul{ padding-left: 1.2rem; }
 
-/* "control and benefits": one collapsed row, opened on demand */
-.guide-more{
+/* "control" and "benefits": two collapsed cards side by side, each opened on demand */
+.guide-more-cards{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    align-items: start; /* opening one card does not stretch the other */
     margin-top: 1.5rem;
+}
+.guide-more{
     border: 1px solid var(--dj-border);
     border-radius: 6px;
     padding: .6rem .9rem;
@@ -775,8 +781,8 @@ svg g.guide-highlight rect{
     font-size: .95rem;
 }
 .guide-more > summary i{ color: var(--dj-blue); }
-.guide-more[open] > summary{ margin-bottom: .25rem; }
-.guide-more .guide-columns h6{ margin-top: .75rem; }
+.guide-more[open] > summary{ margin-bottom: .5rem; }
+.guide-more .guide-icon-list{ margin-bottom: 0; }
 
 .guide-tools{ font-size: .9rem; }
 .guide-tools th[scope="row"]{ font-weight: 500; white-space: nowrap; }

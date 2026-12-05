@@ -65,13 +65,16 @@ function renderPipelineGuide(pipelineId){
                 <h6>How it works <span class="small text-muted font-weight-normal">(point at a stage to see its boxes in the graph)</span></h6>
                 <ol class="guide-stages">${guide.stages.map(stage).join('')}</ol>
 
-                <details class="guide-more">
-                    <summary><i class="fa-solid fa-user-shield"></i> People stay in control <span class="text-muted">·</span> <i class="fa-solid fa-chart-line"></i> What it brings</summary>
-                    <div class="guide-columns">
-                        <div><h6>People stay in control</h6>${list(guide.control)}</div>
-                        <div><h6>What it brings</h6>${list(guide.benefits)}</div>
-                    </div>
-                </details>
+                <div class="guide-more-cards">
+                    <details class="guide-more">
+                        <summary><i class="fa-solid fa-user-shield"></i> People stay in control</summary>
+                        ${list(guide.control)}
+                    </details>
+                    <details class="guide-more">
+                        <summary><i class="fa-solid fa-chart-line"></i> What it brings</summary>
+                        ${list(guide.benefits)}
+                    </details>
+                </div>
 
                 <h6>How it could fit tools we already use</h6>
                 <p>${escapeHtml(guide.toolsIntro)}</p>
