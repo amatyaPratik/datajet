@@ -18,44 +18,50 @@
 				<h4>
 					<span id="pipeline-name">Run1</span> | <span class="pipeline-status"> Create </span> 
 				</h4>
-				<button type="button" class="btn btn-lg bg-none border h1" onclick="stopPipeline()" id="btn-stop">
+				<button type="button" class="btn btn-lg bg-none border h1" onclick="stopPipeline()" id="btn-stop" title="Stop the run" aria-label="Stop the run">
 					<i class="fa-solid fa-stop text-danger "></i>
 				</button>
-				<button type="button" class="btn btn-lg bg-none border h1" onclick="runPipeline()" id="btn-run">
+				<button type="button" class="btn btn-lg bg-none border h1" onclick="runPipeline()" id="btn-run" title="Run the pipeline" aria-label="Run the pipeline">
 					<i class="fa-solid fa-play text-success"></i>
 				</button>
-				<button type="button" class="btn btn-lg bg-none border h1 d-none" style="transform:scaleX(-1);" onclick="rerunPipeline()" id="btn-rerun">
+				<button type="button" class="btn btn-lg bg-none border h1 d-none" style="transform:scaleX(-1);" onclick="rerunPipeline()" id="btn-rerun" title="Run again" aria-label="Run again">
 					<i class="fa-solid fa-rotate-right"></i>
 				</button>
 			</div>
 			<p id="demo-hint" class="demo-hint d-none"></p>
-			<p class="demo-hint"><a id="guide-link" href="#pipeline-guide" class="d-none">What does this pipeline do? Read the short summary below ↓</a></p>
+			<p class="demo-hint"><a id="guide-link" href="#pipeline-guide" class="d-none"><i class="fa-regular fa-lightbulb"></i> What does this pipeline do? Short summary below ↓</a></p>
 			<div class="pipeline-workspace">
 				<div class="chart-wrap">
-					<div id="chart-area" class="bg-light"></div>
-				</div>
-				<div id="panel" class="container px-3">
-					<div class="row pt-3 px-1"> 
-						<div class="form-group col-12">
-							<div class="row">
-								<label for="process-select" class="h6 text-white">Add Process(es):</label>
-								<select class="form-control" name="process" style="height:40vh;" id="process-select" placeholder="process name" multiple onchange="multiProcessesSelectCheck()">
-									<option value="-1" default style="font-weight: bold;">none</option>
-								</select>
-							</div>	
-							<div class="row">
-								<div class="form-group text-left p-2">  
-									<label>
-										<em><input type="checkbox" style="width: 15px; height:15px;" id="run-in-parallel" disabled onchange="multiProcessesSelectCheck()"> &nbsp;&nbsp;Run in parallel</em>
-									</label> 
-								</div>
-							</div>	
-						</div> 
-					</div>   
-					<div class="text-right" style="">
-						<button type="button" id="btn-add" class="btn-primary btn" onclick="addProcess(true)" disabled>Add</button>
-						<button type="button" id="btn-save" class="btn-warning ml-3 btn" onclick="save()" disabled>Save</button>
+					<!-- floating tools, top left of the canvas -->
+					<div class="canvas-tools">
+						<button type="button" id="btn-toggle-editor" class="btn btn-light btn-sm border" onclick="toggleEditorPanel()" aria-expanded="false" aria-controls="panel" title="Add processes to this pipeline">
+							<i class="fa-solid fa-pen-to-square"></i><span class="canvas-tool-label"> Edit pipeline</span>
+						</button>
+						<button type="button" class="btn btn-light btn-sm border" onclick="openBuilderHelp()" title="How to use the pipeline builder">
+							<i class="fa-regular fa-circle-question"></i><span class="canvas-tool-label"> How to use</span>
+						</button>
 					</div>
+
+					<!-- editor: collapsed by default, opens as a card over the canvas -->
+					<div id="panel" class="editor-card" hidden>
+						<div class="editor-card-head">
+							<label for="process-select"><i class="fa-solid fa-plus"></i> Add process(es)</label>
+							<button type="button" class="editor-card-close" onclick="toggleEditorPanel(false)" title="Close" aria-label="Close editor"><i class="fa-solid fa-xmark"></i></button>
+						</div>
+						<p class="editor-card-hint">Pick one, or several with <kbd>Ctrl</kbd>/<kbd>⌘</kbd> (tap on a phone). Several at once need <em>Run in parallel</em>.</p>
+						<select class="form-control" name="process" id="process-select" multiple onchange="multiProcessesSelectCheck()">
+							<option value="-1" default style="font-weight: bold;">none</option>
+						</select>
+						<label class="editor-card-parallel">
+							<input type="checkbox" id="run-in-parallel" disabled onchange="multiProcessesSelectCheck()"> <i class="fa-solid fa-code-branch"></i> Run in parallel
+						</label>
+						<div class="editor-card-actions">
+							<button type="button" id="btn-add" class="btn-primary btn btn-sm" onclick="addProcess(true)" disabled><i class="fa-solid fa-plus"></i> Add</button>
+							<button type="button" id="btn-save" class="btn-warning btn btn-sm" onclick="save()" disabled><i class="fa-regular fa-floppy-disk"></i> Save</button>
+						</div>
+					</div>
+
+					<div id="chart-area" class="bg-light"></div>
 				</div>
 			</div>
 
@@ -190,6 +196,29 @@
 		<div id="approval-content"></div>
 	</dialog>
 
+	<!-- basics of the pipeline builder -->
+	<dialog id="builder-help" aria-labelledby="builder-help-title">
+		<header class="ap-header">
+			<h5 class="ap-title" id="builder-help-title" tabindex="-1" autofocus><i class="fa-regular fa-circle-question"></i> How to use the pipeline builder</h5>
+			<button type="button" class="ap-close" aria-label="Close" onclick="document.getElementById('builder-help').close()"><i class="fa-solid fa-xmark"></i></button>
+		</header>
+		<ol class="help-steps">
+			<li><i class="fa-solid fa-pen-to-square"></i><div><b>Open the editor</b> with <em>Edit pipeline</em>, top left of the canvas.</div></li>
+			<li><i class="fa-solid fa-list-check"></i><div><b>Pick a process.</b> For several at once hold <kbd>Ctrl</kbd> (<kbd>⌘</kbd> on a Mac) or tap them on a phone.</div></li>
+			<li><i class="fa-solid fa-code-branch"></i><div><b>Run in parallel</b> lets the picked processes run side by side.</div></li>
+			<li><i class="fa-solid fa-plus"></i><div><b>Add</b> puts them after the last step. <b>Save</b> keeps the pipeline in this browser.</div></li>
+			<li><i class="fa-solid fa-play"></i><div><b>Run</b> with ▶: steps run left to right (top to bottom on a phone). <i class="fa-solid fa-stop"></i> stops the run.</div></li>
+			<li><i class="fa-solid fa-hand-pointer"></i><div><b>Click a box</b> for its settings and logs. The <i class="fa-regular fa-eye"></i> icon opens its result page.</div></li>
+		</ol>
+		<h6 class="help-legend-title">Box colours</h6>
+		<ul class="help-legend">
+			<li><span class="legend-box legend-running"></span> running</li>
+			<li><span class="legend-box legend-done"></span> done</li>
+			<li><span class="legend-box legend-failed"></span> failed: open <em>Logs</em>, then <em>Rerun Process</em></li>
+			<li><span class="legend-box legend-waiting"></span> waiting for your decision</li>
+		</ul>
+	</dialog>
+
 	<!-- External JS libraries -->
 	<!-- <script src="https://d3js.org/d3.v5.min.js"></script> -->
 	<script src="https://d3js.org/d3.v6.min.js"></script>
@@ -199,6 +228,7 @@
 	<!-- Custom JS --> 
     <script src="./js/setup-ui.js"></script>
     <script src="./js/process-details.js"></script>
+    <script src="./js/email-config.js"></script>
     <script src="./js/approval-panel.js"></script>
     <script src="./js/pipeline-guide.js"></script>
     <script src="./js/processes.js"></script>

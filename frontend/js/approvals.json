@@ -3,6 +3,7 @@
         "pipelineName": "requirements-compliance-check",
         "ticket": "ADP-1423",
         "title": "Review: ADP-1423 · Lane Keeping Assist – Test drive LKA-04",
+        "subject": "Lane Keeping Assist – Test drive LKA-04",
         "hint": "Demo: click ▶ Run. You will be asked to approve the work at the end. All data is simulated.",
         "update": {
             "text": "Test drive scenario LKA-04 completed, report uploaded to Confluence.",
@@ -48,6 +49,12 @@
             }
         ],
         "feedbackDraft": "Thanks for the update. Before acceptance, please add: (1) test data for wet-road scenario AS-LKA-04-03 / REQ-LKA-030, (2) the test lead's sign-off on the report (REQ-LKA-044).",
+        "approvalComment": "Work accepted. Test drive LKA-04 was reviewed against Lane Keeping Assist – System Requirements v3.2.",
+        "email": {
+            "subjectApproved": "[DataJet demo] ADP-1423 accepted – your decision was posted to Jira",
+            "subjectRejected": "[DataJet demo] ADP-1423 sent back for rework – your feedback was posted to Jira",
+            "notice": "Test email from the DataJet demo. No real Jira ticket, person or system was changed."
+        },
         "footer": "Your decision is posted to Jira ADP-1423 and the assignee is notified.",
         "note": "Simulation with sample data.",
         "toast": "ADP-1423 updated in Jira ✓",

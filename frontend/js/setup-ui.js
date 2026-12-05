@@ -316,7 +316,23 @@ function openProcessModal(e){
     processConfigModal.showModal()
 }
 
-function stopPipeline(){ 
+// editor card over the canvas; collapsed by default so the graph gets the full width
+function toggleEditorPanel(open){
+    const panel = document.getElementById('panel')
+    const button = document.getElementById('btn-toggle-editor')
+    if(!panel) return
+    const show = typeof open === 'boolean' ? open : panel.hidden
+    panel.hidden = !show
+    button.setAttribute('aria-expanded', String(show))
+    button.classList.toggle('active', show)
+    if(show && typeof open !== 'boolean') document.getElementById('process-select').focus()   // opened by the button
+}
+
+function openBuilderHelp(){
+    document.getElementById('builder-help').showModal()
+}
+
+function stopPipeline(){
     window.location.replace(`${window.location.href}`.replace('running=true','running=false'))
 }
 

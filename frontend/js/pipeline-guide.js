@@ -36,7 +36,7 @@ function renderPipelineGuide(pipelineId){
                 highlightables.push(['guide-stage-'+i, s.steps])
                 return `
                 <li class="guide-stage" id="guide-stage-${i}" tabindex="0">
-                    <div class="guide-stage-head"><span class="guide-stage-no">${i+1}</span> ${escapeHtml(s.name)}</div>
+                    <div class="guide-stage-head"><span class="guide-stage-icon"><i class="${s.icon}"></i></span> <span class="guide-stage-no">${i+1}</span> ${escapeHtml(s.name)}</div>
                     <p>${escapeHtml(s.text)}</p>
                     <div>${stepChipsHTML(s.steps)}</div>
                 </li>`
@@ -45,26 +45,29 @@ function renderPipelineGuide(pipelineId){
                 highlightables.push(['guide-tool-'+i, t.steps])
                 return `
                 <tr id="guide-tool-${i}" tabindex="0">
-                    <th scope="row">${escapeHtml(t.tool)}</th>
+                    <th scope="row"><i class="${t.icon} guide-tool-icon"></i> ${escapeHtml(t.tool)}</th>
                     <td>${escapeHtml(t.role)}</td>
                     <td>${stepChipsHTML(t.steps)}</td>
                 </tr>`
             }
-            const list = items => `<ul>${items.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>`
+            const list = items => `<ul class="guide-icon-list">${items.map(p => `<li><i class="${p.icon}"></i><span>${escapeHtml(p.text)}</span></li>`).join('')}</ul>`
 
             section.innerHTML = `
                 <h4>${escapeHtml(guide.title)}</h4>
                 <p class="guide-summary">${escapeHtml(guide.summary)}</p>
 
                 <h6>The problem today</h6>
-                <p>${escapeHtml(guide.problem)}</p>
+                <div class="guide-problems">
+                    ${guide.problems.map(p => `
+                    <div class="guide-problem"><i class="${p.icon}"></i><div><b>${escapeHtml(p.title)}</b> ${escapeHtml(p.text)}</div></div>`).join('')}
+                </div>
 
                 <h6>How it works <span class="small text-muted font-weight-normal">(point at a stage to see its boxes in the graph)</span></h6>
                 <ol class="guide-stages">${guide.stages.map(stage).join('')}</ol>
 
                 <div class="guide-columns">
-                    <div><h6>People stay in control</h6>${list(guide.control)}</div>
-                    <div><h6>What it brings</h6>${list(guide.benefits)}</div>
+                    <div><h6><i class="fa-solid fa-user-shield"></i> People stay in control</h6>${list(guide.control)}</div>
+                    <div><h6><i class="fa-solid fa-chart-line"></i> What it brings</h6>${list(guide.benefits)}</div>
                 </div>
 
                 <h6>How it could fit tools we already use</h6>
@@ -76,7 +79,7 @@ function renderPipelineGuide(pipelineId){
                     </table>
                 </div>
 
-                <h6>Possible next step</h6>
+                <h6><i class="fa-solid fa-flag-checkered"></i> Possible next step</h6>
                 <p>${escapeHtml(guide.nextStep)}</p>
                 <p class="small text-muted mb-0">${escapeHtml(guide.note)}</p>`
 

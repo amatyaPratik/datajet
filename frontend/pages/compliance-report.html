@@ -20,6 +20,7 @@
         </div>
     </div>
 
+    <script src="../js/email-config.js"></script>
     <script src="../js/approval-panel.js"></script>
     <script>
         const reportPipelineId = new URLSearchParams(window.location.search).get('pipelineId') || '5'
@@ -38,6 +39,21 @@
                 </div>`
         }
 
+        function emailSectionHTML(approval, decision){
+            if(!decision) return ''
+            const email = confirmationEmail(approval, decision)
+            const status = !decision.email ? 'Confirmation email not sent yet.'
+                : decision.email.status === 'preview' ? 'Not sent: email sending is not set up yet. This is the email the reviewer would get.'
+                : emailStatusText[decision.email.status]
+            return `
+                <h5 class="mt-4"><i class="fa-regular fa-envelope"></i> Confirmation email</h5>
+                <p class="small text-muted mb-2">${escapeHtml(status)}</p>
+                <div class="email-preview">
+                    <div class="email-preview-subject"><span class="text-muted">Subject:</span> ${escapeHtml(email.subject)}</div>
+                    ${email.html}
+                </div>`
+        }
+
         getApproval(reportPipelineId).then(approval => {
             const content = document.getElementById('report-content')
             if(!approval){
@@ -45,10 +61,12 @@
                 return
             }
             document.getElementById('report-pipeline-name').textContent = approval.pipelineName
+            const decision = readApprovalDecision(reportPipelineId)
 
             content.innerHTML = `
                 <h3 class="text-center mb-3">Final decision</h3>
-                ${decisionHTML(approval, readApprovalDecision(reportPipelineId))}
+                ${decisionHTML(approval, decision)}
+                ${emailSectionHTML(approval, decision)}
                 <hr>
                 <h5 class="mt-4">${escapeHtml(approval.title)}</h5>
                 ${updateHTML(approval)}

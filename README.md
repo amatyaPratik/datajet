@@ -55,7 +55,22 @@ Walkthrough:
 2. At *PM Approval* the run stops (amber) and the approval panel opens.
 3. Click **✓ Approve work**, or **↩ Reject with feedback**, edit the AI-drafted feedback and click **Send to Jira**.
 4. The run finishes; the logs of *Jira Task*, *Email Notifier* and *Risk Problem Log* show what happened for your decision.
-5. Click *Compliance Report*, then the eye icon, to see the report with the decision.
+5. Click *Compliance Report*, then the eye icon, to see the report with the decision and the confirmation email.
+
+### Optional: confirmation email
+
+After the decision, the *Email Notifier* step can send the reviewer a test email with the decision and what was posted to Jira. It uses [EmailJS](https://www.emailjs.com) (free tier), so the static page needs no server. Without setup, the email is only shown as a preview on the Compliance Report.
+
+1. Create an EmailJS account and add an email service (e.g. Gmail). Note the **Service ID**.
+2. Create an email template:
+   - **Subject:** `{{subject}}`
+   - **Content** (HTML editor): `{{{message_html}}}` (three braces, so the HTML is not escaped)
+   - **To email:** the reviewer's address, typed in the template. Do not use a variable here: the page is public, and a fixed recipient means it can only ever email that address.
+   Note the **Template ID**.
+3. Under *Account → Security*, restrict requests to your site's domain and set a rate limit.
+4. Put the Service ID, Template ID and your **Public Key** into `frontend/js/email-config.js`.
+
+The approval panel then shows "Email me a confirmation of this decision".
 
 ## Tech stack
 

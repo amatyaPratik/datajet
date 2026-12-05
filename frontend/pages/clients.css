@@ -20,7 +20,7 @@ ol#clients-list li{
     text-align: left;
     font-size: 0.8rem;
     font-weight: 300;
-    font-family: 'Poppins', sans-serif !important;
+    font-family: var(--dj-font);
 }
 ol#clients-list li a{
     font-size: 1.1rem;
@@ -33,7 +33,7 @@ ol#clients-list li:hover a{
 
 ol#clients-list li a{
     text-decoration: none;
-    font-family: 'Poppins', sans-serif !important;
+    font-family: var(--dj-font);
     color: black;
     /* color: white !important; */
 }

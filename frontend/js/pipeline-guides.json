@@ -1,76 +1,91 @@
 {
     "5": {
         "title": "What this pipeline does",
-        "summary": "It checks every task update against the project requirements automatically, so the project manager only makes the final call: approve, or send it back with feedback.",
-        "problem": "Project managers receive many updates from testers, safety engineers and document owners. Each one has to be checked by hand against hundreds of requirements and acceptance scenarios. That is slow, depends on who does the check, and is hard to prove later in an audit.",
+        "summary": "It checks every task update against the project requirements, so the project manager only makes the final call: approve, or send back with feedback.",
+        "problems": [
+            { "icon": "fa-solid fa-hourglass-half", "title": "Slow", "text": "Every update is checked by hand against hundreds of requirements." },
+            { "icon": "fa-solid fa-shuffle", "title": "Inconsistent", "text": "The result depends on who does the check." },
+            { "icon": "fa-solid fa-file-circle-question", "title": "Hard to prove", "text": "Little evidence left behind for audits." }
+        ],
         "stages": [
             {
                 "name": "Notice",
+                "icon": "fa-solid fa-bell",
                 "steps": ["jira-update-trigger"],
-                "text": "An employee updates a ticket in Jira. The pipeline starts on its own; nobody has to forward anything."
+                "text": "An employee updates a Jira ticket. The pipeline starts on its own."
             },
             {
                 "name": "Collect",
+                "icon": "fa-solid fa-folder-open",
                 "steps": ["fetch-requirements"],
-                "text": "It gathers the matching requirements and the evidence the employee attached, such as the test report."
+                "text": "It gathers the matching requirements and the attached evidence, such as the test report."
             },
             {
                 "name": "Check",
+                "icon": "fa-solid fa-magnifying-glass",
                 "steps": ["rag-retrieval", "llm-compliance-check"],
-                "text": "AI picks the few requirements that matter for this update and checks each one against the evidence: fulfilled, not fulfilled or unclear, always naming its source."
+                "text": "AI checks each relevant requirement against the evidence and names its source."
             },
             {
                 "name": "Decide",
+                "icon": "fa-solid fa-user-check",
                 "steps": ["pm-approval"],
-                "text": "The project manager sees one summary with a recommendation and approves or rejects with one click. A rejection comes with ready-written feedback that can be edited."
+                "text": "The project manager sees one summary and approves or rejects with one click."
             },
             {
                 "name": "Follow up",
+                "icon": "fa-solid fa-paper-plane",
                 "steps": ["jira-task", "email-notifier", "risk-problem-log", "compliance-report"],
-                "text": "At the same time: the ticket is updated, the employee is notified, any gap is logged as a problem, and a report is filed for audits."
+                "text": "Ticket updated, people notified, gaps logged, report filed. All at once."
             }
         ],
         "control": [
-            "AI recommends, the manager decides. Nothing is accepted automatically.",
-            "Every verdict points to the requirement and evidence it is based on, so it can be checked.",
-            "Every decision is recorded, so the audit trail builds itself."
+            { "icon": "fa-solid fa-user-shield", "text": "AI recommends, the manager decides. Nothing is accepted automatically." },
+            { "icon": "fa-solid fa-link", "text": "Every verdict links to the requirement and evidence behind it." },
+            { "icon": "fa-solid fa-envelope-circle-check", "text": "The manager gets a confirmation of every decision and what was posted." }
         ],
         "benefits": [
-            "Less manual checking: a one-page summary instead of a long requirements list.",
-            "The same standard for every update, whoever reviews it.",
-            "Faster, clearer feedback for employees.",
-            "Traceability for audits (e.g. ASPICE) without extra paperwork."
+            { "icon": "fa-solid fa-stopwatch", "text": "A one-page summary instead of a long requirements list." },
+            { "icon": "fa-solid fa-scale-balanced", "text": "The same standard for every update." },
+            { "icon": "fa-solid fa-comments", "text": "Faster, clearer feedback for employees." },
+            { "icon": "fa-solid fa-clipboard-check", "text": "An audit trail (e.g. ASPICE) without extra paperwork." }
         ],
         "toolsIntro": "Each box can run on systems the company already has. No new platform is needed.",
         "tools": [
             {
                 "tool": "Jira",
-                "role": "Updates already happen here. Jira automation starts the pipeline and receives the decision.",
+                "icon": "fa-brands fa-jira",
+                "role": "Starts the pipeline and receives the decision, via Jira automation.",
                 "steps": ["jira-update-trigger", "jira-task"]
             },
             {
                 "tool": "Confluence",
-                "role": "Stays the single source for requirements and test reports. The pipeline only reads it.",
+                "icon": "fa-brands fa-confluence",
+                "role": "Stays the single source for requirements and test reports. Read only.",
                 "steps": ["fetch-requirements"]
             },
             {
-                "tool": "Copilot or another company-approved AI service",
-                "role": "Does the requirement check. No new AI vendor, and data stays within approved services.",
+                "tool": "Copilot or another approved AI service",
+                "icon": "fa-solid fa-wand-magic-sparkles",
+                "role": "Does the requirement check. No new AI vendor; data stays in approved services.",
                 "steps": ["rag-retrieval", "llm-compliance-check"]
             },
             {
                 "tool": "Email or Teams",
-                "role": "Notifications reach people through channels they already use.",
+                "icon": "fa-solid fa-envelope",
+                "role": "Notifications through channels people already use.",
                 "steps": ["email-notifier"]
             },
             {
                 "tool": "Risk & problem register",
-                "role": "Gaps are logged where risks and problems are already tracked.",
+                "icon": "fa-solid fa-triangle-exclamation",
+                "role": "Gaps land where risks and problems are already tracked.",
                 "steps": ["risk-problem-log"]
             },
             {
                 "tool": "Docker on company servers",
-                "role": "Each box runs as a small, self-contained package on existing servers. Boxes can be added or replaced one at a time, and IT keeps control.",
+                "icon": "fa-brands fa-docker",
+                "role": "Each box is a small package on existing servers. Add or replace boxes one at a time; IT keeps control.",
                 "steps": "all"
             }
         ],

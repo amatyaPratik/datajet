@@ -277,8 +277,10 @@ function runSequentially(ind=1){
                     btnStop.classList.add('d-none')
                 }
                 else{
-                    p.querySelector('rect').style.stroke = 'limegreen' 
-                    if(areAllProcessesInCurrentOrderDone(ind)){ 
+                    p.querySelector('rect').style.stroke = 'limegreen'
+                    if(p.getAttribute('process-code') === 'email-notifier' && approvalDecision)
+                        sendConfirmationEmail()
+                    if(areAllProcessesInCurrentOrderDone(ind)){
                         runSequentially(ind+1)
                     }
                 }
@@ -360,6 +362,8 @@ function fetchConfigOfCurrentPipeline(){
         })
         layoutGraph()
         renderPipelineGuide(currentPipeline.pipelineId)
+        if(currentPipeline.executions.length === 0 && !isRunning)
+            toggleEditorPanel(true)   // nothing to show yet: start with the editor open
 
         const demoHint = document.getElementById('demo-hint')
         if(demoHint && currentApproval && currentApproval.hint && !isRunning){
