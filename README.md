@@ -1,11 +1,16 @@
 # DataJet
+<img width="100" height="100" alt="datajet-logo" src="https://github.com/user-attachments/assets/61cc87a7-4aba-4706-926f-4cb28757ca65" />
 
-A pipeline-building platform for enterprise service processes.
+_**" A pipeline-building platform for enterprise service processes.
+DataJet lets you build a workflow from reusable process steps, configure each step, run the whole pipeline and see which step succeeded or failed."**_
 
-DataJet lets you build a workflow from reusable process steps, configure each step, run the whole pipeline and see which step succeeded or failed. I built it as a prototype during a company hackathon.
+(I built it as a prototype during a company hackathon.)
+
+---
 
 **Live demo:** https://amatyapratik.github.io/datajet/frontend/index.html?pipelineName=pipeline-1&pipelineId=2
-Click ▶ to start the run.
+
+(Click ▶ to start the run)
 
 > **Note:** This is a UI prototype. The run, the logs and the QC report use simulated data. The real process execution (database jobs, Jira and email integrations) is not part of this repository.
 
