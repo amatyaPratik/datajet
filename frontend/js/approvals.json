@@ -10,7 +10,7 @@
             "assignee": "J. Hoffmann (Vehicle Testing)",
             "submitted": "today"
         },
-        "source": "Requirements fetched from Confluence: ADP / Lane Keeping Assist – System Requirements v3.2 (412 requirements, 38 acceptance scenarios)",
+        "source": "From Confluence: Lane Keeping Assist – Requirements, standards and contracts v3.2",
         "verdict": {
             "label": "INFORMATION MISSING",
             "confidence": 0.62,
@@ -18,38 +18,27 @@
         },
         "tables": [
             {
-                "title": "Acceptance scenarios",
-                "columns": ["ID", "Description", "Status", "Evidence"],
+                "title": "Test scenarios",
+                "columns": ["Scenario", "Status", "Evidence"],
                 "rows": [
-                    { "id": "AS-LKA-04-01", "text": "Dry road, 80 km/h, straight", "status": "fulfilled", "evidence": "Report p. 3" },
-                    { "id": "AS-LKA-04-02", "text": "Night drive, 100 km/h", "status": "fulfilled", "evidence": "Report p. 5" },
-                    { "id": "AS-LKA-04-03", "text": "Wet road, 80 km/h", "status": "not-fulfilled", "evidence": "No test data found" },
-                    { "id": "AS-LKA-04-04", "text": "Curve radius 250 m", "status": "fulfilled", "evidence": "Report p. 7" }
+                    { "text": "Dry road, 80 km/h", "status": "fulfilled", "evidence": "Report p. 3" },
+                    { "text": "Night drive, 100 km/h", "status": "fulfilled", "evidence": "Report p. 5" },
+                    { "text": "Wet road, 80 km/h", "status": "not-fulfilled", "evidence": "No test data found" }
                 ]
             },
             {
-                "title": "Requirements",
-                "columns": ["ID", "Requirement", "Status", "Evidence"],
+                "title": "Standards & contracts",
+                "columns": ["Clause", "Status", "Evidence"],
                 "rows": [
-                    { "id": "REQ-LKA-012", "text": "Lateral deviation ≤ 0.3 m", "status": "fulfilled", "evidence": "Report p. 4" },
-                    { "id": "REQ-LKA-015", "text": "Takeover warning within 1.5 s", "status": "fulfilled", "evidence": "Report p. 6" },
-                    { "id": "REQ-LKA-021", "text": "Test data archived with traceable ID", "status": "fulfilled", "evidence": "Archive ID TD-55821" },
-                    { "id": "REQ-LKA-030", "text": "Wet-road validation performed", "status": "not-fulfilled", "evidence": "Missing" },
-                    { "id": "REQ-LKA-044", "text": "Report signed off by test lead", "status": "unclear", "evidence": "No signature found" }
-                ]
-            },
-            {
-                "title": "Process checks",
-                "columns": ["Check", "Status"],
-                "rows": [
-                    { "text": "Traceability link ticket ↔ requirements", "status": "fulfilled" },
-                    { "text": "Test report attached", "status": "fulfilled" },
-                    { "text": "Reviewer assigned", "status": "fulfilled" }
+                    { "text": "ISO 26262 (functional safety): report signed off by the test lead", "status": "unclear", "evidence": "No signature found" },
+                    { "text": "UN R79 (steering): driver warned within 1.5 s", "status": "fulfilled", "evidence": "Report p. 6" },
+                    { "text": "Supplier agreement, camera module: released firmware only", "status": "fulfilled", "evidence": "Firmware 4.2, released" },
+                    { "text": "GDPR: test-drive video anonymised", "status": "fulfilled", "evidence": "Faces and plates blurred" }
                 ]
             }
         ],
-        "feedbackDraft": "Thanks for the update. Before acceptance, please add: (1) test data for wet-road scenario AS-LKA-04-03 / REQ-LKA-030, (2) the test lead's sign-off on the report (REQ-LKA-044).",
-        "approvalComment": "Work accepted. Test drive LKA-04 was reviewed against Lane Keeping Assist – System Requirements v3.2.",
+        "feedbackDraft": "Thanks for the update. Before acceptance, please add: (1) test data for the wet-road scenario, (2) the test lead's sign-off on the report (required by ISO 26262).",
+        "approvalComment": "Work accepted. Test drive LKA-04 was reviewed against Lane Keeping Assist – Requirements, standards and contracts v3.2.",
         "email": {
             "subjectApproved": "[DataJet demo] ADP-1423 accepted – your decision was posted to Jira",
             "subjectRejected": "[DataJet demo] ADP-1423 sent back for rework – your feedback was posted to Jira",
@@ -68,7 +57,7 @@
             "rejected": {
                 "jira-task": ["ADP-1423 transitioned to 'Rework'; feedback posted as comment; sub-task ADP-1431 'Provide wet-road test data' created."],
                 "email-notifier": ["Assignee notified with feedback."],
-                "risk-problem-log": ["Problem entry PRB-087 created: missing wet-road validation for REQ-LKA-030 (owner: J. Hoffmann, due in 5 days)."],
+                "risk-problem-log": ["Problem entry PRB-087 created: wet-road scenario not tested (owner: J. Hoffmann, due in 5 days)."],
                 "compliance-report": ["Compliance report generated. Final decision: Rejected with feedback."]
             }
         }

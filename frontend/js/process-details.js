@@ -29,17 +29,17 @@ const processLogs = {
     ],
     'fetch-requirements': [
         {t:'09:14:03', level:'INFO', msg:'Connecting to Confluence space ADP…'},
-        {t:'09:14:04', level:'INFO', msg:"Fetching page 'Lane Keeping Assist – System Requirements v3.2'…"},
-        {t:'09:14:07', level:'INFO', msg:'412 requirements, 38 acceptance scenarios loaded.'},
+        {t:'09:14:04', level:'INFO', msg:"Fetching page 'Lane Keeping Assist – Requirements, standards and contracts v3.2'…"},
+        {t:'09:14:07', level:'INFO', msg:'412 requirements, 38 test scenarios and 56 standard and contract clauses loaded.'},
         {t:'09:14:08', level:'INFO', msg:"Fetching attachment 'LKA-04_TestReport.pdf'… done."}
     ],
     'rag-retrieval': [
         {t:'09:14:10', level:'INFO', msg:'Index req-index-v3 queried (top_k=5, threshold 0.75).'},
-        {t:'09:14:11', level:'INFO', msg:'Matched REQ-LKA-012, -015, -021, -030, -044 and AS-LKA-04-01…04.'}
+        {t:'09:14:11', level:'INFO', msg:'Matched 3 test scenarios and 4 clauses (ISO 26262, UN R79, supplier agreement, GDPR).'}
     ],
     'llm-compliance-check': [
         {t:'09:14:12', level:'INFO', msg:'Model: company-approved LLM endpoint, temperature 0, structured output.'},
-        {t:'09:14:19', level:'INFO', msg:'9 fulfilled, 1 unclear, 2 not fulfilled.'},
+        {t:'09:14:19', level:'INFO', msg:'5 fulfilled, 1 unclear, 1 not fulfilled.'},
         {t:'09:14:19', level:'WARN', msg:'Verdict INFORMATION MISSING (confidence 0.62).'}
     ],
     'pm-approval': [
@@ -55,7 +55,7 @@ const processConfigs = {
     'fetch-requirements': [
         {label:'Source', value:'Confluence'},
         {label:'Space', value:'ADP'},
-        {label:'Page', value:'Lane Keeping Assist – System Requirements v3.2'}
+        {label:'Page', value:'Lane Keeping Assist – Requirements, standards and contracts v3.2'}
     ],
     'rag-retrieval': [
         {label:'Index', value:'req-index-v3'},
@@ -75,7 +75,7 @@ const processConfigs = {
         {label:'Target', value:'Risk & Problem register (ASPICE MAN.5 / SUP.9)'}
     ],
     'compliance-report': [
-        {label:'Checks', value:['Requirements coverage', 'Acceptance scenarios', 'Traceability', 'Open problems']}
+        {label:'Checks', value:['Test scenarios', 'Standards & contracts', 'Open problems']}
     ]
 }
 
