@@ -10,10 +10,9 @@ body{
 body{
     font-family: 'Poppins', sans-serif !important;
     position: relative;
-    width: 100vw;
-    height: 100vh;
-    overflow-y: hidden;
-} 
+    min-height: 100vh;
+    overflow-x: hidden;
+}
  
 button, .btn, input[type="checkbox"], a{
     cursor: pointer !important;
@@ -168,7 +167,7 @@ dialog::backdrop{
 }
 
 dialog#process-config-modal{
-    width: 40vw;
+    width: min(640px, 94vw);
     min-height: 40vh;
     border-radius: 8px;
     padding: 10px 20px;
@@ -335,4 +334,157 @@ dialog#approval-modal{
 }
 .dj-toast.dj-toast-hide{
     opacity: 0;
+}
+
+/* ---------- pipeline page layout (responsive) ---------- */
+
+.pipeline-header{
+    gap: .75rem 1.5rem;
+}
+.pipeline-header h4{
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.pipeline-workspace{
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+.chart-wrap{
+    flex: 3 1 0;
+    min-width: 0;
+}
+body #panel{
+    flex: 1 1 0;
+    min-width: 260px;
+    min-height: 480px;
+}
+
+#chart-area svg{
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+}
+#chart-area svg.graph-horizontal{ max-width: 1000px; }
+#chart-area svg.graph-vertical{ max-width: 440px; }
+
+svg g.guide-highlight rect{
+    fill: #cfe2f3;
+}
+
+/* stack the editor panel under the graph */
+@media (max-width: 1100px){
+    .pipeline-workspace{
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .chart-wrap, body #panel{
+        flex: none;   /* a 0 basis would collapse them when stacked */
+    }
+    body #panel{
+        height: auto !important;
+        min-height: 0;
+        padding-bottom: 1rem;
+    }
+    #process-select{
+        height: 30vh !important;
+    }
+}
+
+@media (max-width: 576px){
+    .pipeline-header h4{ font-size: 1.15rem; }
+    .demo-hint{ margin-top: -.5rem; font-size: .9rem; }
+    dialog#approval-modal{ padding: 10px 14px; }
+    .dj-toast{ left: 1rem; right: 1rem; bottom: 1rem; text-align: center; }
+}
+
+/* ---------- plain-language pipeline guide ---------- */
+
+.pipeline-guide{
+    max-width: 1100px;
+    margin: 2.5rem auto 3rem;
+    text-align: left;
+}
+.pipeline-guide h4{ margin-bottom: .25rem; }
+.pipeline-guide h6{ margin-top: 1.5rem; font-weight: 600; }
+.pipeline-guide .guide-summary{
+    font-size: 1.1rem;
+    color: #333;
+}
+
+.guide-stages{
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: .75rem;
+}
+.guide-stage{
+    border: 1px solid gainsboro;
+    border-radius: 8px;
+    padding: .75rem .9rem;
+    background: #fafafa;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+}
+.guide-stage:hover, .guide-stage:focus{
+    border-color: steelblue;
+    box-shadow: 0 0 0 2px #cfe2f3;
+}
+.guide-stage p{ margin: .4rem 0; font-size: .9rem; }
+.guide-stage-head{ font-weight: 600; }
+.guide-stage-no{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: .3rem;
+    border-radius: 50%;
+    background: steelblue;
+    color: white;
+    font-size: .8rem;
+}
+
+.guide-chip{
+    display: inline-block;
+    margin: .15rem .25rem 0 0;
+    padding: .05rem .45rem;
+    border-radius: 4px;
+    background: gainsboro;
+    font-size: .75rem;
+    white-space: nowrap;
+}
+
+.guide-columns{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 0 2rem;
+}
+.guide-columns ul{ padding-left: 1.2rem; }
+
+.guide-tools{ font-size: .9rem; }
+.guide-tools th[scope="row"]{ font-weight: 500; white-space: nowrap; }
+.guide-tools tbody tr{ outline: none; }
+.guide-tools tbody tr:hover, .guide-tools tbody tr:focus{ background: #eef5fb; }
+
+/* phones: each tool becomes a small card */
+@media (max-width: 576px){
+    .guide-tools thead{ display: none; }
+    .guide-tools tr{ display: block; padding: .6rem 0; border-top: 1px solid #dee2e6; }
+    .guide-tools th, .guide-tools td{ display: block; border: 0; padding: .1rem 0; }
+    .guide-tools th[scope="row"]{ white-space: normal; font-weight: 600; }
+}
+
+/* ---------- report pages ---------- */
+
+.page-title{
+    font-size: clamp(1.5rem, 5vw, 2.5rem);
+    overflow-wrap: anywhere;
+}
+.report-images img{
+    max-width: 100%;
+    height: auto;
 }

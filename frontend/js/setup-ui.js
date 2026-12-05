@@ -353,8 +353,9 @@ const rh = 50
 
 const svg = d3.select('#chart-area')
 .append('svg')
-.attr('height', HEIGHT + margin.TOP + margin.BOTTOM)  //HEIGHT + margin.TOP + margin.BOTTOM
-.attr('width', WIDTH + margin.LEFT + margin.RIGHT)   //WIDTH + margin.LEFT + margin.RIGHT
+// sized by its viewBox (set in layoutGraph) and CSS, so it scales with the screen
+.attr('viewBox', `0 0 ${WIDTH + margin.LEFT + margin.RIGHT} ${HEIGHT + margin.TOP + margin.BOTTOM}`)
+.attr('preserveAspectRatio', 'xMidYMin meet')
 
 const g = svg.append('g')
 .attr('transform',`translate(${margin.LEFT},${margin.TOP})`)

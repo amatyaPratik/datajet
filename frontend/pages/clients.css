@@ -45,3 +45,13 @@ ol#clients-list li a{
     margin-left: auto;
     margin-right: auto;
 }
+@media (max-width: 768px){
+    #client-search, ol#clients-list{
+        width: 100%;
+    }
+    ol#clients-list{
+        height: auto;
+        padding: 1rem 1.5rem;
+        overflow-y: visible;
+    }
+}

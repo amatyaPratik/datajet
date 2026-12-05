@@ -2,6 +2,7 @@
 <html>
 <head>
 	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<meta name="description" content="">
 	<title>Pipeline | DataJet</title> 
 	<!-- Bootstrap -->
@@ -13,11 +14,10 @@
 </head>
 <body onload="fetchConfigOfCurrentPipeline()"> 
 		 <div class="container-fluid text-center">
-			<div class='d-flex justify-content-center align-items-center pt-4 mb-4'>
+			<div class='pipeline-header d-flex flex-wrap justify-content-center align-items-center pt-4 mb-4'>
 				<h4>
 					<span id="pipeline-name">Run1</span> | <span class="pipeline-status"> Create </span> 
 				</h4>
-					&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 				<button type="button" class="btn btn-lg bg-none border h1" onclick="stopPipeline()" id="btn-stop">
 					<i class="fa-solid fa-stop text-danger "></i>
 				</button>
@@ -29,15 +29,16 @@
 				</button>
 			</div>
 			<p id="demo-hint" class="demo-hint d-none"></p>
-			<div style="display: flex; justify-content: center; align-items: center;">
-				<div class="border-1" style="width: 75vw;">
+			<p class="demo-hint"><a id="guide-link" href="#pipeline-guide" class="d-none">What does this pipeline do? Read the short summary below ↓</a></p>
+			<div class="pipeline-workspace">
+				<div class="chart-wrap">
 					<div id="chart-area" class="bg-light"></div>
 				</div>
-				<div id="panel" class="container px-3" style="width: 25vw; height:480px !important;">
+				<div id="panel" class="container px-3">
 					<div class="row pt-3 px-1"> 
 						<div class="form-group col-12">
 							<div class="row">
-								<label for="process" class="h6 text-white">Add Process(es):</label>
+								<label for="process-select" class="h6 text-white">Add Process(es):</label>
 								<select class="form-control" name="process" style="height:40vh;" id="process-select" placeholder="process name" multiple onchange="multiProcessesSelectCheck()">
 									<option value="-1" default style="font-weight: bold;">none</option>
 								</select>
@@ -54,9 +55,12 @@
 					<div class="text-right" style="">
 						<button type="button" id="btn-add" class="btn-primary btn" onclick="addProcess(true)" disabled>Add</button>
 						<button type="button" id="btn-save" class="btn-warning ml-3 btn" onclick="save()" disabled>Save</button>
-					</div>	
+					</div>
 				</div>
-			</div> 
+			</div>
+
+			<!-- plain-language explanation, from js/pipeline-guides.json -->
+			<section id="pipeline-guide" class="pipeline-guide d-none"></section>
 		</div>
 	
 		
@@ -196,6 +200,7 @@
     <script src="./js/setup-ui.js"></script>
     <script src="./js/process-details.js"></script>
     <script src="./js/approval-panel.js"></script>
+    <script src="./js/pipeline-guide.js"></script>
     <script src="./js/processes.js"></script>
     <!-- <script src="./client.js"></script> -->
 	

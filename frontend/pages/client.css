@@ -84,3 +84,15 @@ div.hide, table.hide, dialog.hide{
     position: relative;
     
 }
+@media (max-width: 768px){
+    /* wide tables scroll sideways instead of stretching the page */
+    div.show table, table.show{
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+        font-size: .95rem;
+    }
+    #process-logs-modal{
+        width: 94vw;
+    }
+}

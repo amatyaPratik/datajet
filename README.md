@@ -37,7 +37,7 @@ The sample setup is an automotive manufacturer running data pipelines for its de
 
 ## Demo: AI-assisted requirements check
 
-A project manager gets many task updates from testers, safety engineers and document owners, and has to check each one against a long requirements list. The `requirements-compliance-check` pipeline does the check and leaves him a single decision:
+A project manager gets many task updates from testers, safety engineers and document owners, and has to check each one against a long requirements list. The `requirements-compliance-check` pipeline does the check and leaves a single decision. The pipeline page explains this in plain language below the graph (`frontend/js/pipeline-guides.json`); pointing at a stage highlights its boxes.
 
 | Order | Step | Role in the workflow |
 |---|---|---|

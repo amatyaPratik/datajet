@@ -1,0 +1,80 @@
+{
+    "5": {
+        "title": "What this pipeline does",
+        "summary": "It checks every task update against the project requirements automatically, so the project manager only makes the final call: approve, or send it back with feedback.",
+        "problem": "Project managers receive many updates from testers, safety engineers and document owners. Each one has to be checked by hand against hundreds of requirements and acceptance scenarios. That is slow, depends on who does the check, and is hard to prove later in an audit.",
+        "stages": [
+            {
+                "name": "Notice",
+                "steps": ["jira-update-trigger"],
+                "text": "An employee updates a ticket in Jira. The pipeline starts on its own; nobody has to forward anything."
+            },
+            {
+                "name": "Collect",
+                "steps": ["fetch-requirements"],
+                "text": "It gathers the matching requirements and the evidence the employee attached, such as the test report."
+            },
+            {
+                "name": "Check",
+                "steps": ["rag-retrieval", "llm-compliance-check"],
+                "text": "AI picks the few requirements that matter for this update and checks each one against the evidence: fulfilled, not fulfilled or unclear, always naming its source."
+            },
+            {
+                "name": "Decide",
+                "steps": ["pm-approval"],
+                "text": "The project manager sees one summary with a recommendation and approves or rejects with one click. A rejection comes with ready-written feedback that can be edited."
+            },
+            {
+                "name": "Follow up",
+                "steps": ["jira-task", "email-notifier", "risk-problem-log", "compliance-report"],
+                "text": "At the same time: the ticket is updated, the employee is notified, any gap is logged as a problem, and a report is filed for audits."
+            }
+        ],
+        "control": [
+            "AI recommends, the manager decides. Nothing is accepted automatically.",
+            "Every verdict points to the requirement and evidence it is based on, so it can be checked.",
+            "Every decision is recorded, so the audit trail builds itself."
+        ],
+        "benefits": [
+            "Less manual checking: a one-page summary instead of a long requirements list.",
+            "The same standard for every update, whoever reviews it.",
+            "Faster, clearer feedback for employees.",
+            "Traceability for audits (e.g. ASPICE) without extra paperwork."
+        ],
+        "toolsIntro": "Each box can run on systems the company already has. No new platform is needed.",
+        "tools": [
+            {
+                "tool": "Jira",
+                "role": "Updates already happen here. Jira automation starts the pipeline and receives the decision.",
+                "steps": ["jira-update-trigger", "jira-task"]
+            },
+            {
+                "tool": "Confluence",
+                "role": "Stays the single source for requirements and test reports. The pipeline only reads it.",
+                "steps": ["fetch-requirements"]
+            },
+            {
+                "tool": "Copilot or another company-approved AI service",
+                "role": "Does the requirement check. No new AI vendor, and data stays within approved services.",
+                "steps": ["rag-retrieval", "llm-compliance-check"]
+            },
+            {
+                "tool": "Email or Teams",
+                "role": "Notifications reach people through channels they already use.",
+                "steps": ["email-notifier"]
+            },
+            {
+                "tool": "Risk & problem register",
+                "role": "Gaps are logged where risks and problems are already tracked.",
+                "steps": ["risk-problem-log"]
+            },
+            {
+                "tool": "Docker on company servers",
+                "role": "Each box runs as a small, self-contained package on existing servers. Boxes can be added or replaced one at a time, and IT keeps control.",
+                "steps": "all"
+            }
+        ],
+        "nextStep": "A pilot with one project team for a few weeks, comparing review time and rework before and after.",
+        "note": "This page is a clickable simulation with sample data. No company system is connected."
+    }
+}

@@ -58,6 +58,7 @@ function statusCellHTML(status){
 function approvalTablesHTML(approval){
     return approval.tables.map(table => `
         <h6 class="mt-3 mb-1">${escapeHtml(table.title)}</h6>
+        <div class="table-responsive">
         <table class="table table-sm approval-table mb-2">
             <thead><tr>${table.columns.map(col => `<th>${escapeHtml(col)}</th>`).join('')}</tr></thead>
             <tbody>
@@ -69,7 +70,8 @@ function approvalTablesHTML(approval){
                     ${row.evidence !== undefined ? `<td>${escapeHtml(row.evidence)}</td>` : ''}
                 </tr>`).join('')}
             </tbody>
-        </table>`).join('')
+        </table>
+        </div>`).join('')
 }
 
 function verdictHTML(approval){

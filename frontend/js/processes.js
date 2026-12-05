@@ -69,103 +69,25 @@ function multiProcessesSelectCheck(){
     }
 }
 
-function drawLine(srcX, srcY, tarX, tarY){  
-    //to rotate the arrowhead accordingly
-    // const radians = Math.atan2((HEIGHT/2 - targetY)<0?(HEIGHT/2 - targetY)*-1:(HEIGHT/2 - targetY),(targetX - sourceX)<0? -1*(targetX - sourceX):targetX - sourceX); 
-    // const degrees = radians * (180 / Math.PI);
-   
-    // Draw the line with an arrowhead
-    svg.append("line")
-        .attr("x1", srcX)
-        .attr("y1", srcY)
-        .attr("x2", tarX)
-        .attr("y2", tarY)
+function addNode(pName, pOrder, parallels, code){
+    // Create a group (g) element to make both the rectangle and text clickable.
+    // Its position is set by layoutGraph()
+    let group = svg.append("g")
+    .attr('id',(pName.replace(' ','-').toLowerCase()+'-'+pOrder))
+    .attr('class', parallels===0 ? 'process-node' : 'process-node process-node-parallel-'+pOrder)
+    .attr('process-order',pOrder)
+    .attr('process-slot',parallels)
+    .attr('process-code',code || (getProcessInfoFromProcessName(pName) || {}).code)
+    .style("cursor", "pointer")
+
+    group.append("rect")
+        .attr("width", rw) 
+        .attr("height", rh) 
+        .attr("fill", "gainsboro") 
         .attr("stroke", "black")
+        .attr('rx',8)
+        .attr('ry',8) 
         .attr("stroke-width", 2); 
-   }
-
-function drawArrowHead(){
-     // Add an arrowhead marker
-    svg.append("defs").append("marker")
-     .attr("id", "arrow")
-     .attr("markerWidth", 10)
-     .attr("markerHeight", 10)
-     .attr("refX", 9)
-     .attr("refY", 3)
-     .append("path")
-     .attr("d", "M0,0 L0,6 L9,3 z")
-     .attr("fill", "black");
-
-      // Apply the arrowhead to the line
-    svg.selectAll("line")
-    .attr("marker-end", "url(#arrow)");
-}
-
-function drawObliqueLine(pOrder, tarX, tarY){ 
-    // Coordinates of the source and target nodes
-    let sourceX = x(pOrder-1)+rw;
-    let sourceY = HEIGHT/2 //+ rh/2; // Adjusted for node height
-    let targetX = tarX;
-    let targetY = tarY //+ rh/2; // Adjusted for node height
- 
-    //to rotate the arrowhead accordingly
-    // const radians = Math.atan2((HEIGHT/2 - targetY)<0?(HEIGHT/2 - targetY)*-1:(HEIGHT/2 - targetY),(targetX - sourceX)<0? -1*(targetX - sourceX):targetX - sourceX); 
-    // const degrees = radians * (180 / Math.PI);
-   
-    // Draw the line with an arrowhead
-    svg.append("line")
-        .attr("x1", sourceX)
-        .attr("y1", sourceY)
-        .attr("x2", targetX)
-        .attr("y2", targetY)
-        .attr("stroke", "black")
-        .attr("stroke-width", 2); 
-   }
- 
-function drawLineFromPreviousProcesses(pOrder){  
-    const previousOrderProcesses = document.querySelectorAll(`[process-order="${pOrder-1}"]`)
-    let previousOrderProcessesCount = previousOrderProcesses.length
- 
-    for(const node of previousOrderProcesses){  
-        if(node.classList.contains('process-node-parallel-'+(pOrder-1))){
-            drawLine(
-                x(pOrder-1)+rw, 
-                y(previousOrderProcessesCount--)+rh/2,
-                x(pOrder), 
-                HEIGHT/2
-            ) 
-        }
-        else
-            drawLine(
-                x(pOrder-1)+rw, 
-                HEIGHT/2,
-                x(pOrder), 
-                HEIGHT/2
-            ) 
-            drawArrowHead()
-    } 
-}
-
-
-function addNode(pName, pOrder, parallels, code, yy=(HEIGHT/2-rh/2)){
-    if(parallels===0){
-       // Create a group (g) element to make both the rectangle and text clickable
-      let group = svg.append("g")
-      .attr('id',(pName.replace(' ','-').toLowerCase()+'-'+pOrder))
-      .attr('class','process-node')
-      .attr('process-order',pOrder)
-      .attr('process-code',code || (getProcessInfoFromProcessName(pName) || {}).code)
-      .attr("transform", "translate(" + (x(pOrder))+ "," + yy + ")") 
-      .style("cursor", "pointer") 
-
-      group.append("rect")
-          .attr("width", rw) 
-          .attr("height", rh) 
-          .attr("fill", "gainsboro") 
-          .attr("stroke", "black")
-          .attr('rx',8)
-          .attr('ry',8) 
-          .attr("stroke-width", 2); 
 
     // Create a foreignObject to hold the text with wrapping
     const foreignObject = group.append("foreignObject")
@@ -187,69 +109,110 @@ function addNode(pName, pOrder, parallels, code, yy=(HEIGHT/2-rh/2)){
     .style("font-weight","light")
     .text(pName);
 
-      // Add a click event listener to the group
-      group.on("click", function(e) {
-          openProcessModal(e)
-      });
+    // Add a click event listener to the group
+    group.on("click", function(e) {
+        openProcessModal(e)
+    });
+}
 
-      if(pOrder>1)
-        drawLineFromPreviousProcesses(pOrder) 
-    }else{ 
-        ////debugger;   
-        // Create a group (g) element to make both the rectangle and text clickable
-      let group = svg.append("g")
-      .attr('id',(pName.replace(' ','-').toLowerCase()+'-'+pOrder))
-      .attr('class','process-node process-node-parallel-'+pOrder)
-      .attr('process-order',pOrder)
-      .attr('process-code',code || (getProcessInfoFromProcessName(pName) || {}).code)
-      .attr("transform", "translate(" + (x(pOrder))+ "," + y(parallels) + ")") 
-      .style("cursor", "pointer")
+/**
+ * Position all nodes and redraw the arrows between consecutive execution orders.
+ * Wide screens: left to right on a 1000x500 canvas.
+ * Narrow screens (phones): top to bottom, so the labels keep their size.
+ */
+const VERTICAL_BREAKPOINT = 800   // px width of the chart area
+const V_WIDTH = 360, V_ROW = rh + 42, V_GAP = 14
 
-      
-      group.append("rect")
-          .attr("width", rw) 
-          .attr("height", rh) 
-          .attr("fill", "gainsboro") 
-          .attr("stroke", "black")
-          .attr('rx',8)
-          .attr('ry',8) 
-          .attr("stroke-width", 2); 
+function isVerticalLayout(){
+    const chartArea = document.getElementById('chart-area')
+    return chartArea && chartArea.clientWidth > 0 && chartArea.clientWidth < VERTICAL_BREAKPOINT
+}
 
-        // Create a foreignObject to hold the text with wrapping
-        const foreignObject = group.append("foreignObject")
-        .attr("width", rw) // Set the same width n height as the rect
-        .attr("height", rh)
+function layoutGraph(){
+    const svgNode = svg.node()
+    if(!svgNode) return
 
-        // Create a nested div element for the text
-        foreignObject.append("xhtml:div")
-        .style("width", rw + "px") // Set the width to match the rect
-        .style("height", rh + "px") // Set the height to match the rect
-        .style("overflow-wrap", "break-word") // Enable word wrapping
-        .style("line-height","1.05")
-        .style("font-size","12px")
-        .style("text-align","center")
-        .style("padding","0 3px")
-        .style("display","flex")
-        .style("justify-content","center")
-        .style("align-items","center")
-        .style("font-weight","light")
-        .text(pName);
+    const nodes = [...svgNode.querySelectorAll('.process-node')]
+    const byOrder = new Map()
+    nodes.forEach(n => {
+        const order = +n.getAttribute('process-order')
+        if(!byOrder.has(order)) byOrder.set(order, [])
+        byOrder.get(order).push(n)
+    })
+    // top to bottom (or left to right) by slot, as before
+    byOrder.forEach(list => list.sort((a,b) => a.getAttribute('process-slot') - b.getAttribute('process-slot')))
+    const maxOrder = Math.max(0, ...byOrder.keys())
 
-      // Add a click event listener to the group
-      group.on("click", function(e) {
-          openProcessModal(e)
-      });
- 
-      drawObliqueLine(pOrder, x(pOrder), y(parallels)+rh/2) 
+    const vertical = isVerticalLayout()
+    const pos = new Map()   // node -> top-left {x, y}
+
+    if(vertical){
+        byOrder.forEach((list, order) => {
+            const total = list.length*rw + (list.length-1)*V_GAP
+            list.forEach((n, i) => pos.set(n, {x: (V_WIDTH-total)/2 + i*(rw+V_GAP), y: margin.TOP + (order-1)*V_ROW}))
+        })
+        const height = Math.max(rh, margin.TOP + (maxOrder-1)*V_ROW + rh + margin.BOTTOM)
+        svg.attr('viewBox', `0 0 ${V_WIDTH} ${height}`).attr('class', 'graph-vertical')
+    }else{
+        setupColumns(Math.max(MIN_COLUMNS, maxOrder))
+        byOrder.forEach((list, order) => {
+            if(list.length===1){
+                pos.set(list[0], {x: x(order), y: HEIGHT/2 - rh/2})
+            }else{
+                yLinearBand(list.length)
+                list.forEach((n, i) => pos.set(n, {x: x(order), y: y(i+1)}))
+            }
+        })
+        svg.attr('viewBox', `0 0 ${WIDTH + margin.LEFT + margin.RIGHT} ${HEIGHT + margin.TOP + margin.BOTTOM}`).attr('class', 'graph-horizontal')
+    }
+
+    pos.forEach((p, n) => n.setAttribute('transform', `translate(${p.x},${p.y})`))
+
+    // arrows: every node of an order connects to every node of the next order
+    svg.selectAll('line.process-edge').remove()
+    if(svg.select('#arrow').empty()){
+        svg.append("defs").append("marker")
+         .attr("id", "arrow")
+         .attr("markerWidth", 10)
+         .attr("markerHeight", 10)
+         .attr("refX", 9)
+         .attr("refY", 3)
+         .attr("orient", "auto")
+         .append("path")
+         .attr("d", "M0,0 L0,6 L9,3 z")
+         .attr("fill", "black");
+    }
+    for(let order = 2; order <= maxOrder; order++){
+        for(const from of byOrder.get(order-1) || []){
+            for(const to of byOrder.get(order) || []){
+                const a = pos.get(from), b = pos.get(to)
+                const [x1, y1, x2, y2] = vertical
+                    ? [a.x + rw/2, a.y + rh, b.x + rw/2, b.y]
+                    : [a.x + rw, a.y + rh/2, b.x, b.y + rh/2]
+                svg.insert("line", ".process-node")   // keep lines under the nodes
+                    .attr("class", "process-edge")
+                    .attr("x1", x1).attr("y1", y1)
+                    .attr("x2", x2).attr("y2", y2)
+                    .attr("stroke", "black")
+                    .attr("stroke-width", 2)
+                    .attr("marker-end", "url(#arrow)")
+            }
+        }
     }
 }
+
+let layoutTimer
+window.addEventListener('resize', () => {
+    clearTimeout(layoutTimer)
+    layoutTimer = setTimeout(layoutGraph, 150)
+})
 
 function getMaxProcessOrder(){
     let maxProcessOrder = 0
     const allProcesses = document.querySelectorAll(`[process-order]`)
     allProcesses.forEach(p=>{
-        if(maxProcessOrder < p.getAttribute('process-order'))
-            maxProcessOrder = p.getAttribute('process-order')
+        if(maxProcessOrder < +p.getAttribute('process-order'))
+            maxProcessOrder = +p.getAttribute('process-order')
     })
     return maxProcessOrder
 }
@@ -391,13 +354,12 @@ function fetchConfigOfCurrentPipeline(){
         }
         currentApproval = currentPipeline.approvalAtOrder ? approval : null
 
-        const maxOrder = Math.max(0, ...currentPipeline.executions.map(exec=> exec.order))
-        setupColumns(Math.max(MIN_COLUMNS, maxOrder))
-
         currentPipeline.executions.forEach(exec=>{
             selectedProcesses =  exec
             addProcess()
         })
+        layoutGraph()
+        renderPipelineGuide(currentPipeline.pipelineId)
 
         const demoHint = document.getElementById('demo-hint')
         if(demoHint && currentApproval && currentApproval.hint && !isRunning){
@@ -449,5 +411,7 @@ function addProcess(isManualAdd=false) {
             btnSave.removeAttribute("disabled");
         }
     }
-} 
+    if(isManualAdd)
+        layoutGraph()
+}
  
