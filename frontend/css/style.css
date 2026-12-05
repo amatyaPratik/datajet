@@ -762,6 +762,22 @@ svg g.guide-highlight rect{
 }
 .guide-columns ul{ padding-left: 1.2rem; }
 
+/* "control and benefits": one collapsed row, opened on demand */
+.guide-more{
+    margin-top: 1.5rem;
+    border: 1px solid var(--dj-border);
+    border-radius: 6px;
+    padding: .6rem .9rem;
+}
+.guide-more > summary{
+    cursor: pointer;
+    font-weight: 600;
+    font-size: .95rem;
+}
+.guide-more > summary i{ color: var(--dj-blue); }
+.guide-more[open] > summary{ margin-bottom: .25rem; }
+.guide-more .guide-columns h6{ margin-top: .75rem; }
+
 .guide-tools{ font-size: .9rem; }
 .guide-tools th[scope="row"]{ font-weight: 500; white-space: nowrap; }
 .guide-tools tbody tr{ outline: none; }
