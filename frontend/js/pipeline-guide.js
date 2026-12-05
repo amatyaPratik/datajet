@@ -41,15 +41,21 @@ function renderPipelineGuide(pipelineId){
                     <div>${stepChipsHTML(s.steps)}</div>
                 </li>`
             }
+            // tools float on a wavy "data line"; each one bobs slightly out of step with its neighbours
             const tool = (t, i) => {
                 highlightables.push(['guide-tool-'+i, t.steps])
                 return `
-                <tr id="guide-tool-${i}" tabindex="0">
-                    <th scope="row"><i class="${t.icon} guide-tool-icon"></i> ${escapeHtml(t.tool)}</th>
-                    <td>${escapeHtml(t.role)}</td>
-                    <td>${stepChipsHTML(t.steps)}</td>
-                </tr>`
+                <li class="guide-tool" id="guide-tool-${i}" tabindex="0" style="--tool-color:${escapeHtml(t.color || '#0c66e4')}; --float-delay:${(-i * 0.7).toFixed(1)}s">
+                    <span class="guide-tool-orb"><i class="${t.icon}"></i></span>
+                    <b>${escapeHtml(t.tool)}</b>
+                    <small>${escapeHtml(t.role)}</small>
+                </li>`
             }
+            const wave = `
+                <svg class="guide-tools-wave" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true">
+                    <path class="wave-base" d="M0 20 C 100 0, 200 0, 300 20 S 500 40, 600 20 S 800 0, 900 20 S 1100 40, 1200 20"/>
+                    <path class="wave-flow" d="M0 20 C 100 0, 200 0, 300 20 S 500 40, 600 20 S 800 0, 900 20 S 1100 40, 1200 20"/>
+                </svg>`
             const list = items => `<ul class="guide-icon-list">${items.map(p => `<li><i class="${p.icon}"></i><span>${escapeHtml(p.text)}</span></li>`).join('')}</ul>`
 
             section.innerHTML = `
@@ -77,12 +83,10 @@ function renderPipelineGuide(pipelineId){
                 </div>
 
                 <h6>How it could fit tools we already use</h6>
-                <p>${escapeHtml(guide.toolsIntro)}</p>
-                <div class="table-responsive">
-                    <table class="table table-sm guide-tools">
-                        <thead><tr><th>Tool</th><th>Role</th><th>Boxes</th></tr></thead>
-                        <tbody>${guide.tools.map(tool).join('')}</tbody>
-                    </table>
+                <p class="mb-1">${escapeHtml(guide.toolsIntro)} <span class="small text-muted">(point at a tool to see its boxes)</span></p>
+                <div class="guide-tools-bar">
+                    ${wave}
+                    <ul class="guide-tools">${guide.tools.map(tool).join('')}</ul>
                 </div>
 
                 <h6><i class="fa-solid fa-flag-checkered"></i> Possible next step</h6>

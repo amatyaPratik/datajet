@@ -784,17 +784,87 @@ svg g.guide-highlight rect{
 .guide-more[open] > summary{ margin-bottom: .5rem; }
 .guide-more .guide-icon-list{ margin-bottom: 0; }
 
-.guide-tools{ font-size: .9rem; }
-.guide-tools th[scope="row"]{ font-weight: 500; white-space: nowrap; }
-.guide-tools tbody tr{ outline: none; }
-.guide-tools tbody tr:hover, .guide-tools tbody tr:focus{ background: #eef5fb; }
+/* tools: floating "orbs" on a wavy data line */
+.guide-tools-bar{
+    position: relative;
+    padding: 1.25rem 0 .5rem;
+}
+.guide-tools-wave{
+    position: absolute;
+    left: 4%; right: 4%;
+    width: 92%;
+    top: calc(1.25rem + 34px - 20px);   /* centred on the orbs */
+    height: 40px;
+    overflow: visible;
+}
+.guide-tools-wave path{ fill: none; stroke-linecap: round; }
+.guide-tools-wave .wave-base{ stroke: #d6e4f5; stroke-width: 3; }
+.guide-tools-wave .wave-flow{
+    stroke: var(--dj-blue);
+    stroke-width: 2;
+    stroke-dasharray: 2 14;
+    opacity: .55;
+    animation: guide-flow 2.4s linear infinite;
+}
+.guide-tools{
+    position: relative;   /* above the wave */
+    list-style: none;
+    margin: 0; padding: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: .75rem;
+}
+.guide-tool{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 .25rem .5rem;
+    border-radius: 10px;
+    outline: none;
+    cursor: default;
+    animation: guide-float 4.2s ease-in-out infinite;
+    animation-delay: var(--float-delay, 0s);
+}
+.guide-tool-orb{
+    width: 68px; height: 68px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    color: var(--tool-color);
+    background: #fff;
+    border: 2px solid color-mix(in srgb, var(--tool-color) 30%, #fff);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--tool-color) 22%, transparent);
+    margin-bottom: .6rem;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.guide-tool b{ font-size: .88rem; line-height: 1.2; color: var(--dj-text); }
+.guide-tool small{ margin-top: .2rem; font-size: .76rem; line-height: 1.3; color: var(--dj-muted); max-width: 150px; }
+.guide-tool:hover .guide-tool-orb, .guide-tool:focus .guide-tool-orb{
+    transform: scale(1.1);
+    box-shadow: 0 8px 22px color-mix(in srgb, var(--tool-color) 40%, transparent);
+}
+.guide-tool:focus-visible{ box-shadow: 0 0 0 2px var(--dj-blue); }
+.guide-tools-bar:hover .guide-tool{ animation-play-state: paused; }   /* steady while reading */
 
-/* phones: each tool becomes a small card */
-@media (max-width: 576px){
-    .guide-tools thead{ display: none; }
-    .guide-tools tr{ display: block; padding: .6rem 0; border-top: 1px solid #dee2e6; }
-    .guide-tools th, .guide-tools td{ display: block; border: 0; padding: .1rem 0; }
-    .guide-tools th[scope="row"]{ white-space: normal; font-weight: 600; }
+@keyframes guide-float{
+    0%, 100%{ transform: translateY(-6px); }
+    50%{ transform: translateY(6px); }
+}
+@keyframes guide-flow{ to{ stroke-dashoffset: -32; } }
+
+/* narrower screens: wrap into a grid, no wave */
+@media (max-width: 900px){
+    .guide-tools{ grid-template-columns: repeat(3, 1fr); row-gap: 1.25rem; }
+    .guide-tools-wave{ display: none; }
+}
+@media (max-width: 480px){
+    .guide-tools{ grid-template-columns: repeat(2, 1fr); }
+    .guide-tool-orb{ width: 56px; height: 56px; font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce){
+    .guide-tool, .guide-tools-wave .wave-flow{ animation: none; }
 }
 
 /* ---------- report pages ---------- */
@@ -851,7 +921,7 @@ svg g.guide-highlight rect{
     color: steelblue;
     text-align: center;
 }
-.pipeline-guide h6 > i, .guide-tool-icon{
+.pipeline-guide h6 > i{
     width: 1.25rem;
     color: steelblue;
     text-align: center;

@@ -55,37 +55,43 @@
             {
                 "tool": "Jira",
                 "icon": "fa-brands fa-jira",
-                "role": "Starts the pipeline and receives the decision, via Jira automation.",
+                "color": "#0052cc",
+                "role": "Starts the check, receives the decision",
                 "steps": ["jira-update-trigger", "jira-task"]
             },
             {
                 "tool": "Confluence",
                 "icon": "fa-brands fa-confluence",
-                "role": "Stays the single source for requirements and test reports. Read only.",
+                "color": "#1868db",
+                "role": "Source of requirements and reports",
                 "steps": ["fetch-requirements"]
             },
             {
-                "tool": "Copilot or another approved AI service",
+                "tool": "Copilot or approved AI",
                 "icon": "fa-solid fa-wand-magic-sparkles",
-                "role": "Does the requirement check. No new AI vendor; data stays in approved services.",
+                "color": "#7b4fd6",
+                "role": "Runs the check, data stays in-house",
                 "steps": ["rag-retrieval", "llm-compliance-check"]
             },
             {
-                "tool": "Email or Teams",
+                "tool": "Email / Teams",
                 "icon": "fa-solid fa-envelope",
-                "role": "Notifications through channels people already use.",
+                "color": "#0c66e4",
+                "role": "Tells people what was decided",
                 "steps": ["email-notifier"]
             },
             {
-                "tool": "Risk & problem register",
+                "tool": "Risk register",
                 "icon": "fa-solid fa-triangle-exclamation",
-                "role": "Gaps land where risks and problems are already tracked.",
+                "color": "#c25100",
+                "role": "Logs the gaps",
                 "steps": ["risk-problem-log"]
             },
             {
-                "tool": "Docker on company servers",
+                "tool": "Docker on our servers",
                 "icon": "fa-brands fa-docker",
-                "role": "Each box is a small package on existing servers. Add or replace boxes one at a time; IT keeps control.",
+                "color": "#1d91e6",
+                "role": "Runs every box, IT stays in control",
                 "steps": "all"
             }
         ],
