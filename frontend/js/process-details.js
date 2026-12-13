@@ -27,23 +27,27 @@ const processLogs = {
     'jira-update-trigger': [
         {t:'09:14:02', level:'INFO', msg:"Webhook received: ADP-1423 comment by J. Hoffmann: 'Test drive scenario LKA-04 completed, report uploaded to Confluence.'"}
     ],
-    'fetch-requirements': [
-        {t:'09:14:03', level:'INFO', msg:'Connecting to Confluence space ADP…'},
-        {t:'09:14:04', level:'INFO', msg:"Fetching page 'Lane Keeping Assist – Requirements, standards and contracts v3.2'…"},
-        {t:'09:14:07', level:'INFO', msg:'412 requirements, 38 test scenarios and 56 standard and contract clauses loaded.'},
-        {t:'09:14:08', level:'INFO', msg:"Fetching attachment 'LKA-04_TestReport.pdf'… done."}
+    'fetch-linked-requirements': [
+        {t:'09:14:03', level:'INFO', msg:'Reading issue links and Confluence links of ADP-1423…'},
+        {t:'09:14:05', level:'INFO', msg:"ADP-1423 → 2 linked Confluence pages ('Lane Keeping Assist – Requirements v3.2', 'LKA test catalogue'), 14 requirements"},
+        {t:'09:14:06', level:'INFO', msg:"Fetching attachment 'LKA-04_TestReport.pdf'… done."}
     ],
     'rag-retrieval': [
-        {t:'09:14:10', level:'INFO', msg:'Index req-index-v3 queried (top_k=5, threshold 0.75).'},
-        {t:'09:14:11', level:'INFO', msg:'Matched 3 test scenarios and 4 clauses (ISO 26262, UN R79, supplier agreement, GDPR).'}
+        {t:'09:14:03', level:'INFO', msg:'Searching cross-cutting rules (security, safety, privacy, supplier contracts) in index rules-index-v3 (top_k=5, threshold 0.75)…'},
+        {t:'09:14:05', level:'INFO', msg:'3 cross-cutting rules matched (ISO 26262 sign-off, GDPR video, supplier firmware)'},
+        {t:'09:14:05', level:'INFO', msg:'No strong match outside the ticket links for product requirements: no traceability gap.'}
     ],
-    'llm-compliance-check': [
-        {t:'09:14:12', level:'INFO', msg:'Model: company-approved LLM endpoint, temperature 0, structured output.'},
-        {t:'09:14:19', level:'INFO', msg:'5 fulfilled, 1 unclear, 1 not fulfilled.'},
-        {t:'09:14:19', level:'WARN', msg:'Verdict INFORMATION MISSING (confidence 0.62).'}
+    'relevance-filter': [
+        {t:'09:14:07', level:'INFO', msg:'Merging candidates: 14 from links + 3 from search, duplicates removed.'},
+        {t:'09:14:09', level:'INFO', msg:'17 candidates → 7 apply (3 test scenarios, 4 standard and contract clauses)'}
+    ],
+    'llm-verification': [
+        {t:'09:14:10', level:'INFO', msg:'Model: company-approved LLM endpoint, prompt verify-v1.4, temperature 0, structured output.'},
+        {t:'09:14:17', level:'INFO', msg:'Verdict and evidence per requirement: 5 fulfilled, 1 unclear, 1 not fulfilled.'},
+        {t:'09:14:17', level:'WARN', msg:'Overall (worst case): INFORMATION MISSING (confidence 0.62).'}
     ],
     'pm-approval': [
-        {t:'09:14:20', level:'INFO', msg:'Waiting for Project Manager decision…'}
+        {t:'09:14:18', level:'INFO', msg:'Waiting for Project Manager decision…'}
     ]
 }
 
@@ -52,20 +56,28 @@ const processConfigs = {
         {label:'Project', value:'ADP'},
         {label:'Events', value:'comment added / status changed'}
     ],
-    'fetch-requirements': [
-        {label:'Source', value:'Confluence'},
+    'fetch-linked-requirements': [
+        {label:'Source', value:'Jira issue links + linked Confluence pages'},
         {label:'Space', value:'ADP'},
-        {label:'Page', value:'Lane Keeping Assist – Requirements, standards and contracts v3.2'}
+        {label:'Attachments', value:'test reports of the ticket'}
     ],
     'rag-retrieval': [
-        {label:'Index', value:'req-index-v3'},
+        {label:'Index', value:'rules-index-v3'},
+        {label:'Searches', value:['Security standards', 'ISO 26262 sign-offs', 'GDPR', 'Supplier contracts']},
         {label:'top_k', value:'5'},
-        {label:'Threshold', value:'0.75'}
+        {label:'Threshold', value:'0.75'},
+        {label:'Unlinked strong match', value:'flag as traceability gap'}
     ],
-    'llm-compliance-check': [
+    'relevance-filter': [
+        {label:'Input', value:'linked requirements + RAG matches'},
         {label:'Model', value:'company-approved endpoint'},
+        {label:'Keeps', value:'requirements that apply to this update'}
+    ],
+    'llm-verification': [
+        {label:'Model', value:'company-approved endpoint'},
+        {label:'Prompt version', value:'verify-v1.4'},
         {label:'Temperature', value:'0'},
-        {label:'Output schema', value:'{verdict, confidence, requirement_ids, reason}'}
+        {label:'Output schema', value:'{requirement_id, version, verdict, evidence} per requirement + overall worst case'}
     ],
     'pm-approval': [
         {label:'Approver', value:'Project Manager'},
@@ -75,7 +87,9 @@ const processConfigs = {
         {label:'Target', value:'Risk & Problem register (ASPICE MAN.5 / SUP.9)'}
     ],
     'compliance-report': [
-        {label:'Checks', value:['Test scenarios', 'Standards & contracts', 'Open problems']}
+        {label:'Records', value:['Requirements checked (ID and version)', 'Verdicts and evidence', 'PM decision, approver and time', 'Model and prompt version']},
+        {label:'Overview', value:['Open problems', 'Most often failed requirements']},
+        {label:'Purpose', value:'Audit evidence (ASPICE)'}
     ]
 }
 

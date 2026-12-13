@@ -147,9 +147,12 @@
         "approvalAtOrder": 5,
         "executions": [
             { "order": 1, "process": [{ "name": "Jira Update Trigger",  "code": "jira-update-trigger",  "pid": 9 }] },
-            { "order": 2, "process": [{ "name": "Fetch Requirements",   "code": "fetch-requirements",   "pid": 10 }] },
-            { "order": 3, "process": [{ "name": "RAG Retrieval",        "code": "rag-retrieval",        "pid": 11 }] },
-            { "order": 4, "process": [{ "name": "LLM Compliance Check", "code": "llm-compliance-check", "pid": 12 }] },
+            { "order": 2, "process": [
+                { "name": "Fetch Linked Reqs", "code": "fetch-linked-requirements", "pid": 10 },
+                { "name": "RAG Retrieval",     "code": "rag-retrieval",             "pid": 11 }
+            ]},
+            { "order": 3, "process": [{ "name": "Relevance Filter",     "code": "relevance-filter",     "pid": 16 }] },
+            { "order": 4, "process": [{ "name": "LLM Verification",     "code": "llm-verification",     "pid": 12 }] },
             { "order": 5, "process": [{ "name": "PM Approval",          "code": "pm-approval",          "pid": 13 }] },
             { "order": 6, "process": [
                 { "name": "Jira Task",        "code": "jira-task",        "pid": 4 },

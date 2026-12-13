@@ -17,14 +17,14 @@
             {
                 "name": "Collect",
                 "icon": "fa-solid fa-folder-open",
-                "steps": ["fetch-requirements"],
-                "text": "It gathers the matching requirements and the attached evidence, such as the test report."
+                "steps": ["fetch-linked-requirements", "rag-retrieval"],
+                "text": "At the same time, it reads the requirements linked to the ticket and searches for rules that apply everywhere (safety, security, privacy, supplier contracts) but are never linked."
             },
             {
                 "name": "Check",
                 "icon": "fa-solid fa-magnifying-glass",
-                "steps": ["rag-retrieval", "llm-compliance-check"],
-                "text": "AI checks each relevant requirement against the evidence and names its source."
+                "steps": ["relevance-filter", "llm-verification"],
+                "text": "AI keeps only the requirements that apply to this update, then checks each one against the evidence and names its source."
             },
             {
                 "name": "Decide",
@@ -42,6 +42,7 @@
         "control": [
             { "icon": "fa-solid fa-user-shield", "text": "AI recommends, the manager decides. Nothing is accepted automatically." },
             { "icon": "fa-solid fa-link", "text": "Every verdict links to the requirement and evidence behind it." },
+            { "icon": "fa-solid fa-diagram-project", "text": "A rule that clearly applies but is not linked to the ticket is flagged as a traceability gap." },
             { "icon": "fa-solid fa-envelope-circle-check", "text": "The manager gets a confirmation of every decision and what was posted." }
         ],
         "benefits": [
@@ -64,14 +65,14 @@
                 "icon": "fa-brands fa-confluence",
                 "color": "#1868db",
                 "role": "Source of requirements and reports",
-                "steps": ["fetch-requirements"]
+                "steps": ["fetch-linked-requirements"]
             },
             {
                 "tool": "Copilot or approved AI",
                 "icon": "fa-solid fa-wand-magic-sparkles",
                 "color": "#7b4fd6",
                 "role": "Runs the check, data stays in-house",
-                "steps": ["rag-retrieval", "llm-compliance-check"]
+                "steps": ["rag-retrieval", "relevance-filter", "llm-verification"]
             },
             {
                 "tool": "Email / Teams",

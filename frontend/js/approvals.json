@@ -10,7 +10,7 @@
             "assignee": "J. Hoffmann (Vehicle Testing)",
             "submitted": "today"
         },
-        "source": "From Confluence: Lane Keeping Assist – Requirements, standards and contracts v3.2",
+        "source": "From the 2 Confluence pages linked to ADP-1423, plus 3 cross-cutting rules found by search (ISO 26262, GDPR, supplier agreement)",
         "verdict": {
             "label": "INFORMATION MISSING",
             "confidence": 0.62,
@@ -38,7 +38,7 @@
             }
         ],
         "feedbackDraft": "Thanks for the update. Before acceptance, please add: (1) test data for the wet-road scenario, (2) the test lead's sign-off on the report (required by ISO 26262).",
-        "approvalComment": "Work accepted. Test drive LKA-04 was reviewed against Lane Keeping Assist – Requirements, standards and contracts v3.2.",
+        "approvalComment": "Work accepted. Test drive LKA-04 was reviewed against the linked Lane Keeping Assist requirements and the applicable standards and contracts.",
         "email": {
             "subjectApproved": "[DataJet demo] ADP-1423 accepted – your decision was posted to Jira",
             "subjectRejected": "[DataJet demo] ADP-1423 sent back for rework – your feedback was posted to Jira",
@@ -52,13 +52,13 @@
                 "jira-task": ["ADP-1423 transitioned to 'Accepted'; approval comment posted by compliance-bot on behalf of Project Manager."],
                 "email-notifier": ["Assignee notified: work accepted."],
                 "risk-problem-log": ["No new entries."],
-                "compliance-report": ["Compliance report generated. Final decision: Approved."]
+                "compliance-report": ["Audit record stored: 7 requirements checked (ID and version), verdicts and evidence, model and prompt version verify-v1.4.", "Final decision: Approved by Project Manager. Overview updated: open problems, most often failed requirements."]
             },
             "rejected": {
                 "jira-task": ["ADP-1423 transitioned to 'Rework'; feedback posted as comment; sub-task ADP-1431 'Provide wet-road test data' created."],
                 "email-notifier": ["Assignee notified with feedback."],
                 "risk-problem-log": ["Problem entry PRB-087 created: wet-road scenario not tested (owner: J. Hoffmann, due in 5 days)."],
-                "compliance-report": ["Compliance report generated. Final decision: Rejected with feedback."]
+                "compliance-report": ["Audit record stored: 7 requirements checked (ID and version), verdicts and evidence, model and prompt version verify-v1.4.", "Final decision: Rejected with feedback by Project Manager. Overview updated: 1 new open problem (PRB-087)."]
             }
         }
     }

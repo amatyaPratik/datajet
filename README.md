@@ -19,7 +19,7 @@ The sample setup is an automotive manufacturer running data pipelines for its de
 
 ## What it does
 
-- **Build a pipeline:** choose processes from the list (for example Data Load, Jira Task, Data Scrub, Email Notifier, RAG Retrieval, LLM Compliance Check, PM Approval) and connect them into a workflow.
+- **Build a pipeline:** choose processes from the list (for example Data Load, Jira Task, Data Scrub, Email Notifier, RAG Retrieval, LLM Verification, PM Approval) and connect them into a workflow.
 - **Run steps in sequence or in parallel:** for example, Email Notifier and Data Scrub start at the same time once Jira Task has finished.
 - **Configure each step:** click a node to set its properties, such as source and target schema, a custom script, a Jira ticket ID and phase, email recipients, or which QC checks to run.
 - **See per-step logs:** each step has its own Logs tab.
@@ -42,12 +42,14 @@ A project manager gets many task updates from testers, safety engineers and docu
 | Order | Step | Role in the workflow |
 |---|---|---|
 | 1 | Jira Update Trigger | A Jira ticket gets a comment or status change |
-| 2 | Fetch Requirements | Load the requirements page and the attached test report from Confluence |
-| 3 | RAG Retrieval | Find the requirements and acceptance scenarios that match the update |
-| 4 | LLM Compliance Check | Return a verdict (fulfilled / not fulfilled / information missing) with the requirement IDs it is based on |
+| 2 | Fetch Linked Reqs ∥ RAG Retrieval | In parallel: the requirements linked to the ticket (Jira links, Confluence pages, attached test report), and cross-cutting rules found by search (security, ISO 26262 sign-offs, GDPR, supplier contracts) |
+| 3 | Relevance Filter | The LLM drops candidates that don't apply to this update |
+| 4 | LLM Verification | A verdict and evidence per requirement, then the overall worst case |
 | 5 | PM Approval | The run pauses; an approval panel shows the evidence and the AI recommendation |
 | 6 | Jira Task ∥ Email Notifier ∥ Risk Problem Log | Post the decision to the ticket, notify the assignee and, on rejection, log a problem entry |
-| 7 | Compliance Report | Report with the checked requirements and the final decision |
+| 7 | Compliance Report | Audit record (requirement IDs and versions, verdicts, evidence, PM decision, approver and time, model and prompt version) plus an overview of open problems and the most often failed requirements |
+
+Why both links and RAG: ticket links give the trusted candidates, but cross-cutting rules are never linked to every ticket, and a linked page can hold hundreds of requirements. RAG adds what the links miss, and the LLM filters and judges both. A strong RAG match for a requirement that is not linked to the ticket is flagged as a traceability gap.
 
 Walkthrough:
 
